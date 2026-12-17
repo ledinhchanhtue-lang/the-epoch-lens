@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/decor/PageHead";
 import { SearchView } from "@/components/search/SearchView";
-import { Eyebrow } from "@/components/ui/Button";
 import { getCardProducts, getStories, getText } from "@/lib/content";
 import { langOf } from "@/lib/i18n/server";
 
@@ -15,9 +15,8 @@ export default async function SearchPage({ params }: Props) {
   const head = getText(lang).search;
   const stories = getStories(lang).map((s) => ({ slug: s.slug, title: s.title, excerpt: s.excerpt, text: s.body }));
   return (
-    <div className="page pt-14">
-      <Eyebrow>{head.eyebrow}</Eyebrow>
-      <h1 className="display mt-3 text-5xl text-ivory">{head.title}</h1>
+    <div className="page pt-8">
+      <PageHead eyebrow={head.eyebrow} title={head.title} />
       <div className="mt-10">
         <SearchView products={getCardProducts(lang)} stories={stories} />
       </div>

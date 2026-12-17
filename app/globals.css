@@ -16,6 +16,9 @@
   --color-violet-soft: #9b6cf233;
   --color-danger: #f0907e;
   --color-ok: #9fd8b0;
+  --color-ground: #0d0720; /* nền "mặt đất" dưới bóng cung điện ở chân trang */
+  --color-rose: #f29bbd; /* hồng đèn lồng — chỉ dùng cho hoạ tiết */
+  --color-teal: #6fd8cc; /* ngọc bích — chỉ dùng cho hoạ tiết */
   --color-black: #0b0614;
   --color-white: #ffffff;
 
@@ -56,6 +59,63 @@
     }
   }
 
+  --animate-swing: swing 5.5s ease-in-out infinite;
+  @keyframes swing {
+    0%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(5deg);
+    }
+  }
+  --animate-bob: bob 3.4s ease-in-out infinite;
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-1.5deg);
+    }
+    50% {
+      transform: translateY(-7px) rotate(1.5deg);
+    }
+  }
+  --animate-rise-up: rise-up 16s linear infinite;
+  @keyframes rise-up {
+    0% {
+      transform: translateY(0) scale(0.9);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-190px) scale(0.6);
+      opacity: 0;
+    }
+  }
+  --animate-carpet: carpet 46s linear infinite;
+  @keyframes carpet {
+    from {
+      transform: translateX(-12rem);
+    }
+    to {
+      transform: translateX(calc(100vw + 12rem));
+    }
+  }
+  --animate-sky-twinkle: sky-twinkle 6s ease-in-out infinite;
+  @keyframes sky-twinkle {
+    0%,
+    100% {
+      opacity: 0.15;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -88,23 +148,26 @@
     font-family: var(--font-sans);
     line-height: 1.7;
   }
-  /* Bầu trời sao phủ cả trang */
-  body::before {
+  /* Bầu trời truyện cổ phủ cả trang: hai lớp sao lệch nhau + một lớp lấp lánh nhấp nháy */
+  body::before,
+  body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image:
-      radial-gradient(1px 1px at 25px 35px, rgb(255 246 220 / 0.75), transparent 60%),
-      radial-gradient(1px 1px at 120px 180px, rgb(255 246 220 / 0.5), transparent 60%),
-      radial-gradient(1.6px 1.6px at 260px 90px, rgb(243 213 142 / 0.8), transparent 60%),
-      radial-gradient(1px 1px at 330px 290px, rgb(255 246 220 / 0.45), transparent 60%),
-      radial-gradient(1.2px 1.2px at 170px 340px, rgb(196 170 255 / 0.7), transparent 60%),
-      radial-gradient(1px 1px at 60px 250px, rgb(255 246 220 / 0.4), transparent 60%),
-      radial-gradient(1px 1px at 300px 20px, rgb(196 170 255 / 0.5), transparent 60%);
-    background-size: 380px 380px;
-    opacity: 0.6;
+  }
+  body::before {
+    background-image: var(--sky-tile), var(--sky-tile);
+    background-size: 400px 400px, 640px 640px;
+    background-position: 0 0, 210px 140px;
+    opacity: var(--sky-opacity);
+  }
+  body::after {
+    background-image: var(--sky-twinkle);
+    background-size: 560px 560px;
+    background-position: 90px 40px;
+    animation: var(--animate-sky-twinkle);
   }
   ::selection {
     background: var(--color-gold);
@@ -150,6 +213,13 @@
     --color-danger: #f0907e;
     --color-ok: #9fd8b0;
     --pattern-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23e0b75e' stroke-opacity='.14'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+    --color-ground: #0d0720;
+    --color-rose: #f29bbd;
+    --color-teal: #6fd8cc;
+    --sky-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E %3Ccircle cx='22' cy='30' r='1.3' fill='%23c9b2ff' fill-opacity='0.8'/%3E%3Ccircle cx='95' cy='18' r='1' fill='%23fff3d6' fill-opacity='0.55'/%3E%3Ccircle cx='140' cy='70' r='1.6' fill='%23fff3d6' fill-opacity='0.8'/%3E%3Ccircle cx='205' cy='110' r='1.1' fill='%23c9b2ff' fill-opacity='0.55'/%3E%3Ccircle cx='260' cy='20' r='1.2' fill='%23fff3d6' fill-opacity='0.8'/%3E%3Ccircle cx='330' cy='60' r='1' fill='%23fff3d6' fill-opacity='0.55'/%3E%3Ccircle cx='380' cy='140' r='1.4' fill='%23c9b2ff' fill-opacity='0.8'/%3E%3Ccircle cx='30' cy='170' r='1' fill='%23fff3d6' fill-opacity='0.55'/%3E%3Ccircle cx='120' cy='210' r='1.2' fill='%23fff3d6' fill-opacity='0.8'/%3E%3Ccircle cx='180' cy='260' r='1.5' fill='%23c9b2ff' fill-opacity='0.55'/%3E%3Ccircle cx='240' cy='190' r='1' fill='%23fff3d6' fill-opacity='0.8'/%3E%3Ccircle cx='300' cy='300' r='1.3' fill='%23fff3d6' fill-opacity='0.55'/%3E%3Ccircle cx='370' cy='250' r='1' fill='%23c9b2ff' fill-opacity='0.8'/%3E%3Ccircle cx='60' cy='330' r='1.4' fill='%23fff3d6' fill-opacity='0.55'/%3E%3Ccircle cx='150' cy='380' r='1' fill='%23fff3d6' fill-opacity='0.8'/%3E%3Ccircle cx='230' cy='360' r='1.2' fill='%23c9b2ff' fill-opacity='0.55'/%3E%3Ccircle cx='345' cy='385' r='1.5' fill='%23fff3d6' fill-opacity='0.8'/%3E%3Ccircle cx='10' cy='250' r='1' fill='%23fff3d6' fill-opacity='0.55'/%3E%3Ccircle cx='280' cy='240' r='1.1' fill='%23c9b2ff' fill-opacity='0.8'/%3E%3Ccircle cx='200' cy='15' r='0.9' fill='%23fff3d6' fill-opacity='0.55'/%3E %3Cpolygon points='70.0,86.0 72.0,90.2 76.4,88.6 74.8,93.0 79.0,95.0 74.8,97.0 76.4,101.4 72.0,99.8 70.0,104.0 68.0,99.8 63.6,101.4 65.2,97.0 61.0,95.0 65.2,93.0 63.6,88.6 68.0,90.2' fill='%23f3d58e' fill-opacity='.7'/%3E %3Cpolygon points='300.0,148.0 301.6,151.2 304.9,150.1 303.8,153.4 307.0,155.0 303.8,156.6 304.9,159.9 301.6,158.8 300.0,162.0 298.4,158.8 295.1,159.9 296.2,156.6 293.0,155.0 296.2,153.4 295.1,150.1 298.4,151.2' fill='%23c9b2ff' fill-opacity='.6'/%3E %3Cpolygon points='205.0,322.0 206.8,325.7 210.7,324.3 209.3,328.2 213.0,330.0 209.3,331.8 210.7,335.7 206.8,334.3 205.0,338.0 203.2,334.3 199.3,335.7 200.7,331.8 197.0,330.0 200.7,328.2 199.3,324.3 203.2,325.7' fill='%23f3d58e' fill-opacity='.55'/%3E %3Cpath d='M326.8 321A9 9 0 1 0 333.1 334.95A7.38 7.38 0 1 1 326.8 321Z' fill='%23f3d58e' fill-opacity='.6'/%3E %3Cpath d='M161 145A5 5 0 1 0 164.5 152.75A4.1 4.1 0 1 1 161 145Z' fill='%23c9b2ff' fill-opacity='.5'/%3E %3Cpath d='M250 63C251.12 68.88 251.12 68.88 257 70C251.12 71.12 251.12 71.12 250 77C248.88 71.12 248.88 71.12 243 70C248.88 68.88 248.88 68.88 250 63Z' fill='%23fff3d6' fill-opacity='.75'/%3E %3Cpath d='M40 254C40.96 259.04 40.96 259.04 46 260C40.96 260.96 40.96 260.96 40 266C39.04 260.96 39.04 260.96 34 260C39.04 259.04 39.04 259.04 40 254Z' fill='%23ffb3cf' fill-opacity='.6'/%3E %3C/svg%3E");
+    --sky-twinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E %3Cpath d='M120 51C121.44 58.56 121.44 58.56 129 60C121.44 61.44 121.44 61.44 120 69C118.56 61.44 118.56 61.44 111 60C118.56 58.56 118.56 58.56 120 51Z' fill='%23fff3d6'/%3E %3Cpath d='M420 123C421.12 128.88 421.12 128.88 427 130C421.12 131.12 421.12 131.12 420 137C418.88 131.12 418.88 131.12 413 130C418.88 128.88 418.88 128.88 420 123Z' fill='%239ff0e6'/%3E %3Cpath d='M260 240C261.6 248.4 261.6 248.4 270 250C261.6 251.6 261.6 251.6 260 260C258.4 251.6 258.4 251.6 250 250C258.4 248.4 258.4 248.4 260 240Z' fill='%23f3d58e'/%3E %3Cpath d='M60 393C61.12 398.88 61.12 398.88 67 400C61.12 401.12 61.12 401.12 60 407C58.88 401.12 58.88 401.12 53 400C58.88 398.88 58.88 398.88 60 393Z' fill='%23ffb3cf'/%3E %3Cpath d='M500 462C501.28 468.72 501.28 468.72 508 470C501.28 471.28 501.28 471.28 500 478C498.72 471.28 498.72 471.28 492 470C498.72 468.72 498.72 468.72 500 462Z' fill='%23fff3d6'/%3E %3Cpath d='M330 514C330.96 519.04 330.96 519.04 336 520C330.96 520.96 330.96 520.96 330 526C329.04 520.96 329.04 520.96 324 520C329.04 519.04 329.04 519.04 330 514Z' fill='%23c9b2ff'/%3E %3Cpolygon points='520.0,294.0 521.3,296.8 524.2,295.8 523.2,298.7 526.0,300.0 523.2,301.3 524.2,304.2 521.3,303.2 520.0,306.0 518.7,303.2 515.8,304.2 516.8,301.3 514.0,300.0 516.8,298.7 515.8,295.8 518.7,296.8' fill='%23f3d58e'/%3E %3Cpolygon points='190.0,475.0 191.1,477.3 193.5,476.5 192.7,478.9 195.0,480.0 192.7,481.1 193.5,483.5 191.1,482.7 190.0,485.0 188.9,482.7 186.5,483.5 187.3,481.1 185.0,480.0 187.3,478.9 186.5,476.5 188.9,477.3' fill='%239ff0e6'/%3E %3C/svg%3E");
+    --pattern-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23e0b75e' stroke-opacity='.28' stroke-width='1'%3E %3Cpolygon points='36.0,19.0 39.8,26.9 48.0,24.0 45.1,32.2 53.0,36.0 45.1,39.8 48.0,48.0 39.8,45.1 36.0,53.0 32.2,45.1 24.0,48.0 26.9,39.8 19.0,36.0 26.9,32.2 24.0,24.0 32.2,26.9'/%3E %3Cpath d='M36 0V19M36 72V53M0 36H19M72 36H53'/%3E %3Cpath d='M0 0L24 24M72 0L48 24M0 72L24 48M72 72L48 48'/%3E %3Ccircle cx='36' cy='36' r='4'/%3E %3C/g%3E%3C/svg%3E");
+    --sky-opacity: 0.85;
     color-scheme: dark;
   }
   /* "Cung điện ban ngày": nền ngọc trai ánh oải hương, chữ tím than, vàng đồng cổ (đủ tương phản AA) */
@@ -168,6 +238,13 @@
     --color-danger: #b3261e;
     --color-ok: #1f7a45;
     --pattern-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%236b3fd4' stroke-opacity='.13'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+    --color-ground: #e8dcf6;
+    --color-rose: #c8457c;
+    --color-teal: #12857a;
+    --sky-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E %3Ccircle cx='22' cy='30' r='1.3' fill='%238b6fd6' fill-opacity='0.8'/%3E%3Ccircle cx='95' cy='18' r='1' fill='%239a7fd0' fill-opacity='0.55'/%3E%3Ccircle cx='140' cy='70' r='1.6' fill='%239a7fd0' fill-opacity='0.8'/%3E%3Ccircle cx='205' cy='110' r='1.1' fill='%238b6fd6' fill-opacity='0.55'/%3E%3Ccircle cx='260' cy='20' r='1.2' fill='%239a7fd0' fill-opacity='0.8'/%3E%3Ccircle cx='330' cy='60' r='1' fill='%239a7fd0' fill-opacity='0.55'/%3E%3Ccircle cx='380' cy='140' r='1.4' fill='%238b6fd6' fill-opacity='0.8'/%3E%3Ccircle cx='30' cy='170' r='1' fill='%239a7fd0' fill-opacity='0.55'/%3E%3Ccircle cx='120' cy='210' r='1.2' fill='%239a7fd0' fill-opacity='0.8'/%3E%3Ccircle cx='180' cy='260' r='1.5' fill='%238b6fd6' fill-opacity='0.55'/%3E%3Ccircle cx='240' cy='190' r='1' fill='%239a7fd0' fill-opacity='0.8'/%3E%3Ccircle cx='300' cy='300' r='1.3' fill='%239a7fd0' fill-opacity='0.55'/%3E%3Ccircle cx='370' cy='250' r='1' fill='%238b6fd6' fill-opacity='0.8'/%3E%3Ccircle cx='60' cy='330' r='1.4' fill='%239a7fd0' fill-opacity='0.55'/%3E%3Ccircle cx='150' cy='380' r='1' fill='%239a7fd0' fill-opacity='0.8'/%3E%3Ccircle cx='230' cy='360' r='1.2' fill='%238b6fd6' fill-opacity='0.55'/%3E%3Ccircle cx='345' cy='385' r='1.5' fill='%239a7fd0' fill-opacity='0.8'/%3E%3Ccircle cx='10' cy='250' r='1' fill='%239a7fd0' fill-opacity='0.55'/%3E%3Ccircle cx='280' cy='240' r='1.1' fill='%238b6fd6' fill-opacity='0.8'/%3E%3Ccircle cx='200' cy='15' r='0.9' fill='%239a7fd0' fill-opacity='0.55'/%3E %3Cpolygon points='70.0,86.0 72.0,90.2 76.4,88.6 74.8,93.0 79.0,95.0 74.8,97.0 76.4,101.4 72.0,99.8 70.0,104.0 68.0,99.8 63.6,101.4 65.2,97.0 61.0,95.0 65.2,93.0 63.6,88.6 68.0,90.2' fill='%23c9971c' fill-opacity='.7'/%3E %3Cpolygon points='300.0,148.0 301.6,151.2 304.9,150.1 303.8,153.4 307.0,155.0 303.8,156.6 304.9,159.9 301.6,158.8 300.0,162.0 298.4,158.8 295.1,159.9 296.2,156.6 293.0,155.0 296.2,153.4 295.1,150.1 298.4,151.2' fill='%238b6fd6' fill-opacity='.6'/%3E %3Cpolygon points='205.0,322.0 206.8,325.7 210.7,324.3 209.3,328.2 213.0,330.0 209.3,331.8 210.7,335.7 206.8,334.3 205.0,338.0 203.2,334.3 199.3,335.7 200.7,331.8 197.0,330.0 200.7,328.2 199.3,324.3 203.2,325.7' fill='%23c9971c' fill-opacity='.55'/%3E %3Cpath d='M326.8 321A9 9 0 1 0 333.1 334.95A7.38 7.38 0 1 1 326.8 321Z' fill='%23c9971c' fill-opacity='.6'/%3E %3Cpath d='M161 145A5 5 0 1 0 164.5 152.75A4.1 4.1 0 1 1 161 145Z' fill='%238b6fd6' fill-opacity='.5'/%3E %3Cpath d='M250 63C251.12 68.88 251.12 68.88 257 70C251.12 71.12 251.12 71.12 250 77C248.88 71.12 248.88 71.12 243 70C248.88 68.88 248.88 68.88 250 63Z' fill='%239a7fd0' fill-opacity='.75'/%3E %3Cpath d='M40 254C40.96 259.04 40.96 259.04 46 260C40.96 260.96 40.96 260.96 40 266C39.04 260.96 39.04 260.96 34 260C39.04 259.04 39.04 259.04 40 254Z' fill='%23d9628f' fill-opacity='.6'/%3E %3C/svg%3E");
+    --sky-twinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E %3Cpath d='M120 51C121.44 58.56 121.44 58.56 129 60C121.44 61.44 121.44 61.44 120 69C118.56 61.44 118.56 61.44 111 60C118.56 58.56 118.56 58.56 120 51Z' fill='%239a7fd0'/%3E %3Cpath d='M420 123C421.12 128.88 421.12 128.88 427 130C421.12 131.12 421.12 131.12 420 137C418.88 131.12 418.88 131.12 413 130C418.88 128.88 418.88 128.88 420 123Z' fill='%232a9d92'/%3E %3Cpath d='M260 240C261.6 248.4 261.6 248.4 270 250C261.6 251.6 261.6 251.6 260 260C258.4 251.6 258.4 251.6 250 250C258.4 248.4 258.4 248.4 260 240Z' fill='%23c9971c'/%3E %3Cpath d='M60 393C61.12 398.88 61.12 398.88 67 400C61.12 401.12 61.12 401.12 60 407C58.88 401.12 58.88 401.12 53 400C58.88 398.88 58.88 398.88 60 393Z' fill='%23d9628f'/%3E %3Cpath d='M500 462C501.28 468.72 501.28 468.72 508 470C501.28 471.28 501.28 471.28 500 478C498.72 471.28 498.72 471.28 492 470C498.72 468.72 498.72 468.72 500 462Z' fill='%239a7fd0'/%3E %3Cpath d='M330 514C330.96 519.04 330.96 519.04 336 520C330.96 520.96 330.96 520.96 330 526C329.04 520.96 329.04 520.96 324 520C329.04 519.04 329.04 519.04 330 514Z' fill='%238b6fd6'/%3E %3Cpolygon points='520.0,294.0 521.3,296.8 524.2,295.8 523.2,298.7 526.0,300.0 523.2,301.3 524.2,304.2 521.3,303.2 520.0,306.0 518.7,303.2 515.8,304.2 516.8,301.3 514.0,300.0 516.8,298.7 515.8,295.8 518.7,296.8' fill='%23c9971c'/%3E %3Cpolygon points='190.0,475.0 191.1,477.3 193.5,476.5 192.7,478.9 195.0,480.0 192.7,481.1 193.5,483.5 191.1,482.7 190.0,485.0 188.9,482.7 186.5,483.5 187.3,481.1 185.0,480.0 187.3,478.9 186.5,476.5 188.9,477.3' fill='%232a9d92'/%3E %3C/svg%3E");
+    --pattern-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%236b3fd4' stroke-opacity='.22' stroke-width='1'%3E %3Cpolygon points='36.0,19.0 39.8,26.9 48.0,24.0 45.1,32.2 53.0,36.0 45.1,39.8 48.0,48.0 39.8,45.1 36.0,53.0 32.2,45.1 24.0,48.0 26.9,39.8 19.0,36.0 26.9,32.2 24.0,24.0 32.2,26.9'/%3E %3Cpath d='M36 0V19M36 72V53M0 36H19M72 36H53'/%3E %3Cpath d='M0 0L24 24M72 0L48 24M0 72L24 48M72 72L48 48'/%3E %3Ccircle cx='36' cy='36' r='4'/%3E %3C/g%3E%3C/svg%3E");
+    --sky-opacity: 0.5;
     color-scheme: light;
   }
   html[data-theme="light"] {
@@ -176,11 +253,6 @@
       radial-gradient(ellipse 80% 40% at 50% 110%, #f6e7c4 0%, transparent 70%),
       linear-gradient(180deg, #f7f2fb 0%, #f3ecf9 60%, #efe6f6 100%);
     background-attachment: fixed;
-  }
-  /* Ban ngày: sao thành bụi vàng rất mờ */
-  html[data-theme="light"] body::before {
-    opacity: 0.22;
-    filter: invert(1) hue-rotate(180deg);
   }
 }
 
@@ -213,6 +285,13 @@
 @utility pattern-stars {
   background-image: var(--pattern-stars);
   background-size: 56px 56px;
+}
+
+/* Lưới sao 8 cánh nối nhau — như song cửa cung điện */
+@utility pattern-lattice {
+  background-image: var(--pattern-lattice);
+  background-size: 72px 72px;
+  background-position: center top;
 }
 
 /* Nhãn kiểu bảng chú thích bảo tàng */

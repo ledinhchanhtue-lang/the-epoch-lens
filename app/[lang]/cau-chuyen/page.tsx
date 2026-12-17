@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/decor/PageHead";
 import Link from "next/link";
-import { Eyebrow } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
 import { getStories, getText } from "@/lib/content";
 import { getI18n, langOf } from "@/lib/i18n/server";
@@ -18,10 +18,8 @@ export default async function StoriesPage({ params }: Props) {
   const head = getText(lang).stories;
   const [lead, ...rest] = getStories(lang);
   return (
-    <div className="page pt-14">
-      <Eyebrow>{head.eyebrow}</Eyebrow>
-      <h1 className="display mt-3 text-5xl text-ivory sm:text-6xl">{head.title}</h1>
-      {head.intro && <p className="mt-4 max-w-2xl text-ivory/75">{head.intro}</p>}
+    <div className="page pt-8">
+      <PageHead eyebrow={head.eyebrow} title={head.title} intro={head.intro} />
 
       {lead && (
         <Link href={href(`/cau-chuyen/${lead.slug}`)} className="group mt-12 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">

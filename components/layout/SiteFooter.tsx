@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { PalaceSkyline } from "@/components/decor/PalaceSkyline";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { getCategories, getSettings, getText, POLICY_SLUGS } from "@/lib/content";
 import type { Lang } from "@/lib/i18n/config";
@@ -12,8 +13,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
   const categories = getCategories(lang);
   const linkCls = "text-ivory/70 transition-colors hover:text-gold";
   return (
-    <footer className="mt-32 border-t border-line bg-surface/30">
-      <div className="page pb-28 pt-16 sm:pb-16">
+    <footer className="relative mt-48 bg-ground sm:mt-64">
+      <PalaceSkyline />
+      <div className="page pb-28 pt-12 sm:pb-16">
         <p className="display max-w-3xl text-3xl text-ivory sm:text-4xl">
           {text.footer.thesis}{" "}
           <span className="serif-note normal-case tracking-normal text-gold">{text.footer.thesisAccent}</span>

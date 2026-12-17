@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Flourish } from "@/components/decor/Flourish";
+import { HangingLantern } from "@/components/decor/Lantern";
+import { PageHead } from "@/components/decor/PageHead";
 import { ButtonLink, Eyebrow } from "@/components/ui/Button";
-import { Crescent, StarGlyph } from "@/components/ui/icons";
 import { Media } from "@/components/ui/Media";
 import { getText } from "@/lib/content";
 import { getI18n, langOf } from "@/lib/i18n/server";
@@ -18,17 +20,16 @@ export default async function AboutPage({ params }: Props) {
   const a = getText(lang).about;
   return (
     <div>
-      <section className="page relative pt-20 text-center">
-        <Crescent className="mx-auto w-12 text-gold-bright drop-shadow-[0_0_20px_rgb(243_213_142/0.6)]" />
-        <Eyebrow className="mt-8">{a.eyebrow}</Eyebrow>
-        <h1 className="display mx-auto mt-5 max-w-4xl text-5xl text-ivory sm:text-7xl">{a.title}</h1>
-        <p className="serif-note mx-auto mt-6 max-w-2xl text-3xl text-gold">{a.quote}</p>
-        <p className="mx-auto mt-8 max-w-2xl text-ivory/75">{a.intro}</p>
+      <section className="page pt-8">
+        <PageHead eyebrow={a.eyebrow} title={a.title} subtitle={a.quote} intro={a.intro} />
       </section>
 
       {a.chapters.map((c, i) => (
-        <section key={c.title} className="page mt-28 animate-rise">
-          <div className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+        <section key={c.title} className="page mt-14 animate-rise">
+          <Flourish className="mb-14" />
+          <div
+            className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}
+          >
             <Media
               media={{ type: "image", src: c.image, alt: c.imageAlt }}
               ratio="aspect-[4/3]"
@@ -45,11 +46,20 @@ export default async function AboutPage({ params }: Props) {
       ))}
 
       <section className="page mt-28">
-        <div className="pattern-stars border border-line bg-surface/40 px-6 py-16 text-center sm:px-12">
-          <StarGlyph size={16} className="mx-auto text-gold" />
-          <h2 className="display mt-6 text-4xl text-ivory">{a.ctaTitle}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-ivory/75">{a.ctaBody}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="arch-wide relative overflow-hidden border border-gold/35 bg-surface/60 px-6 pb-16 pt-24 text-center sm:px-12">
+          <div
+            aria-hidden
+            className="pattern-lattice pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_0%,black,transparent_85%)]"
+          />
+          <HangingLantern
+            color="gold"
+            className="absolute left-1/2 top-0 -translate-x-1/2"
+            stringClass="h-6"
+            lanternClass="w-8"
+          />
+          <h2 className="display relative mt-6 text-4xl text-ivory">{a.ctaTitle}</h2>
+          <p className="relative mx-auto mt-4 max-w-xl text-ivory/75">{a.ctaBody}</p>
+          <div className="relative mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href={href("/cua-hang")} variant="solid">
               {a.ctaShop}
             </ButtonLink>

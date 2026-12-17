@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/decor/PageHead";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { Eyebrow } from "@/components/ui/Button";
 import { getSettings, getText } from "@/lib/content";
 import { getI18n, langOf } from "@/lib/i18n/server";
 
@@ -18,10 +18,8 @@ export default async function ContactPage({ params }: Props) {
   const text = getText(lang);
   const row = "flex justify-between gap-4 border-b border-line py-4 text-sm";
   return (
-    <div className="page pt-14">
-      <Eyebrow>{text.contact.eyebrow}</Eyebrow>
-      <h1 className="display mt-3 text-5xl text-ivory sm:text-6xl">{text.contact.title}</h1>
-      {text.contact.intro && <p className="mt-4 max-w-2xl text-ivory/75">{text.contact.intro}</p>}
+    <div className="page pt-8">
+      <PageHead eyebrow={text.contact.eyebrow} title={text.contact.title} intro={text.contact.intro} />
       <div className="mt-12 grid gap-14 lg:grid-cols-[1.4fr_1fr]">
         <ContactForm />
         <aside className="h-fit border border-line bg-surface/40 p-6">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/decor/PageHead";
 import { CheckoutForm } from "@/components/cart/CheckoutForm";
-import { Eyebrow } from "@/components/ui/Button";
 import { getCardProducts, getSettings, getText } from "@/lib/content";
 import { langOf } from "@/lib/i18n/server";
 
@@ -15,10 +15,8 @@ export default async function CheckoutPage({ params }: Props) {
   const head = getText(lang).checkout;
   const s = getSettings();
   return (
-    <div className="page pt-14">
-      <Eyebrow>{head.eyebrow}</Eyebrow>
-      <h1 className="display mt-3 text-5xl text-ivory">{head.title}</h1>
-      {head.intro && <p className="mt-4 max-w-2xl text-ivory/75">{head.intro}</p>}
+    <div className="page pt-8">
+      <PageHead eyebrow={head.eyebrow} title={head.title} intro={head.intro} />
       <div className="mt-10">
         <CheckoutForm products={getCardProducts(lang)} shipping={{ fee: s.shippingFee, freeFrom: s.freeShippingFrom }} />
       </div>

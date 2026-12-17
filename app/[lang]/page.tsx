@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Flourish } from "@/components/decor/Flourish";
+import { HangingLantern } from "@/components/decor/Lantern";
 import { FeaturedTabs } from "@/components/home/FeaturedTabs";
 import { GhostPiano } from "@/components/home/GhostPiano";
 import { ReviewList } from "@/components/product/ReviewList";
@@ -36,18 +38,55 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const story = getStoryOfMonth(lang);
   const piano = getProducts(lang).find((p) => p.slug === "nguoi-tang-hinh") ?? getProducts(lang)[0];
   const featured = getCardProducts(lang).sort((a, b) => Number(b.featured) - Number(a.featured));
-  const reviews = getReviews().filter((r) => r.media.length).slice(0, 3);
+  const reviews = getReviews()
+    .filter((r) => r.media.length)
+    .slice(0, 3);
 
   return (
     <>
       {/* ── Hero: luận điểm của cả site — một cây đàn tự chơi ── */}
       <section data-theme="dark" className="page pt-6 lg:pt-10">
         <div className="arch-wide relative overflow-hidden border border-gold/35 bg-[radial-gradient(ellipse_70%_55%_at_50%_100%,rgb(224_183_94/0.28),transparent_70%),radial-gradient(ellipse_90%_70%_at_50%_0%,#3a2270,#1b0f33_70%)] px-5 pb-10 pt-24 shadow-[0_0_80px_-20px_rgb(155_108_242/0.45)] sm:px-10 lg:pt-32">
-          <div aria-hidden className="pattern-stars pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]" />
+          <div
+            aria-hidden
+            className="pattern-stars pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]"
+          />
           <Crescent className="pointer-events-none absolute left-1/2 top-6 w-10 -translate-x-1/2 text-gold-bright drop-shadow-[0_0_24px_rgb(243_213_142/0.7)] sm:top-8 sm:w-14" />
           {HERO_STARS.map((st, i) => (
-            <StarGlyph key={i} size={st.s} className="pointer-events-none absolute animate-twinkle text-gold-bright" style={{ left: st.x, top: st.y, animationDelay: st.d }} />
+            <StarGlyph
+              key={i}
+              size={st.s}
+              className="pointer-events-none absolute animate-twinkle text-gold-bright"
+              style={{ left: st.x, top: st.y, animationDelay: st.d }}
+            />
           ))}
+          <HangingLantern
+            color="rose"
+            className="absolute left-[7%] top-0 sm:left-[12%]"
+            stringClass="h-10 sm:h-24"
+            lanternClass="w-7 sm:w-11"
+          />
+          <HangingLantern
+            color="teal"
+            className="absolute right-[7%] top-0 sm:right-[12%]"
+            stringClass="h-16 sm:h-36"
+            lanternClass="w-6 sm:w-9"
+            delay="-2.5s"
+          />
+          <HangingLantern
+            color="gold"
+            className="absolute left-[24%] top-0 hidden md:flex"
+            stringClass="h-12"
+            lanternClass="w-6"
+            delay="-1.2s"
+          />
+          <HangingLantern
+            color="violet"
+            className="absolute right-[25%] top-0 hidden md:flex"
+            stringClass="h-8"
+            lanternClass="w-5"
+            delay="-3.6s"
+          />
           {site.heroVideo && (
             <video
               src={site.heroVideo}
@@ -79,7 +118,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <GhostPiano />
             <p className="serif-note mt-8 text-center text-lg text-ivory/75">
               {text.pianoCaption}{" "}
-              <Link href={href(`/san-pham/${piano.slug}`)} className="whitespace-nowrap text-gold underline-offset-4 hover:underline">
+              <Link
+                href={href(`/san-pham/${piano.slug}`)}
+                className="whitespace-nowrap text-gold underline-offset-4 hover:underline"
+              >
                 {text.pianoLink}
               </Link>
             </p>
@@ -124,7 +166,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ── Story of the Month ── */}
       {story && (
-        <section aria-labelledby="story-of-month" className="page mt-28">
+        <section aria-labelledby="story-of-month" className="page mt-16">
+          <Flourish className="mb-16" />
           <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
             <Link href={href(`/cau-chuyen/${story.slug}`)} className="group block overflow-hidden">
               <Media
@@ -149,7 +192,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       )}
 
       {/* ── Sản phẩm nổi bật ── */}
-      <section aria-labelledby="noi-bat" className="page mt-28">
+      <section aria-labelledby="noi-bat" className="page mt-16">
+        <Flourish className="mb-16" />
         <div className="mb-8 flex items-end justify-between gap-6">
           <div>
             <Eyebrow>{text.featuredEyebrow}</Eyebrow>
@@ -157,7 +201,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {text.featuredTitle}
             </h2>
           </div>
-          <Link href={href("/cua-hang")} className="hidden items-center gap-2 text-sm text-gold hover:text-gold-bright sm:flex">
+          <Link
+            href={href("/cua-hang")}
+            className="hidden items-center gap-2 text-sm text-gold hover:text-gold-bright sm:flex"
+          >
             {text.featuredAll} <ArrowIcon width={16} height={16} />
           </Link>
         </div>
@@ -166,7 +213,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ── Khách hàng kể lại ── */}
       {reviews.length > 0 && (
-        <section aria-labelledby="khach-ke" className="page mt-28">
+        <section aria-labelledby="khach-ke" className="page mt-16">
+          <Flourish className="mb-16" />
           <Eyebrow>{text.reviewsEyebrow}</Eyebrow>
           <h2 id="khach-ke" className="display mt-3 text-4xl text-ivory">
             {text.reviewsTitle}
@@ -177,12 +225,41 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ── Triết lý ── */}
       <section className="page mt-28 text-center">
-        <p className="serif-note mx-auto max-w-3xl text-3xl text-ivory/85 sm:text-4xl">
-          “{text.quote}”
-        </p>
-        <Link href={href("/ve-chung-toi")} className="placard mt-8 inline-block text-gold hover:text-gold-bright">
-          {text.quoteLink}
-        </Link>
+        <div className="arch-wide relative overflow-hidden border border-gold/35 bg-surface/60 px-6 pb-16 pt-28 sm:px-12">
+          <div
+            aria-hidden
+            className="pattern-lattice pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_0%,black,transparent_85%)]"
+          />
+          <HangingLantern
+            color="gold"
+            className="absolute left-1/2 top-0 -translate-x-1/2"
+            stringClass="h-8"
+            lanternClass="w-9"
+          />
+          <HangingLantern
+            color="rose"
+            className="absolute left-[14%] top-0 hidden sm:flex"
+            stringClass="h-5"
+            lanternClass="w-6"
+            delay="-1.8s"
+          />
+          <HangingLantern
+            color="teal"
+            className="absolute right-[14%] top-0 hidden sm:flex"
+            stringClass="h-10"
+            lanternClass="w-6"
+            delay="-3s"
+          />
+          <p className="serif-note relative mx-auto max-w-3xl text-3xl text-ivory/85 sm:text-4xl">
+            “{text.quote}”
+          </p>
+          <Link
+            href={href("/ve-chung-toi")}
+            className="placard relative mt-8 inline-block text-gold hover:text-gold-bright"
+          >
+            {text.quoteLink}
+          </Link>
+        </div>
       </section>
     </>
   );
