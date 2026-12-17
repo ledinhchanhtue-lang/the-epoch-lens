@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 /** Bản thay thế ticker khi người dùng bật "giảm chuyển động": 1 câu đứng yên, 6 giây đổi câu. */
 export function TickerFader({ quotes }: { quotes: { text: string; slug?: string }[] }) {
+  const { href } = useI18n();
   const [index, setIndex] = useState(0);
   const paused = useRef(false);
 
@@ -27,7 +29,7 @@ export function TickerFader({ quotes }: { quotes: { text: string; slug?: string 
       onBlur={() => (paused.current = false)}
     >
       {q.slug ? (
-        <Link key={index} href={`/san-pham/${q.slug}`} className={cls}>
+        <Link key={index} href={href(`/san-pham/${q.slug}`)} className={cls}>
           “{q.text}”
         </Link>
       ) : (

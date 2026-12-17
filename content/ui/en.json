@@ -1,0 +1,299 @@
+{
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "stories": "Stories",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "homeLink": "The Epoch Lens — home",
+    "mainNav": "Main navigation",
+    "search": "Search",
+    "cart": "Cart, {n} items",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "ticker": "Quotes from our stories",
+    "quickContact": "Quick contact",
+    "breadcrumb": "Breadcrumb",
+    "productLines": "Three collections"
+  },
+  "prefs": {
+    "theme": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "language": "Language"
+  },
+  "footer": {
+    "shop": "Shop",
+    "allProducts": "All products",
+    "info": "About",
+    "policies": "Policies"
+  },
+  "status": {
+    "ready": "Ready to ship",
+    "preorder": "Pre-order",
+    "soldout": "Sold out",
+    "sample": "Sample"
+  },
+  "topics": {
+    "lich-su": "History",
+    "hau-truong": "In the workshop",
+    "cam-hung": "Inspiration"
+  },
+  "home": {
+    "featuredTabs": "Filter featured pieces",
+    "emptyTab": "Nothing here yet."
+  },
+  "piano": {
+    "label": "Miniature piano. Click the keys, or focus the piano and type A S D F G H J K to play.",
+    "white": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "A",
+      "B"
+    ],
+    "black": [
+      "C sharp",
+      "D sharp",
+      "F sharp",
+      "G sharp",
+      "A sharp"
+    ]
+  },
+  "product": {
+    "reviewCount": "{n} customer stories",
+    "specs": {
+      "size": "Dimensions",
+      "scale": "Scale",
+      "material": "Materials",
+      "leadTime": "Delivery",
+      "care": "Care"
+    },
+    "noteEyebrow": "The Storyteller's Note",
+    "noteTitle": "In the Storyteller's words",
+    "journeyEyebrow": "Product Journey",
+    "journeyTitle": "How it was made",
+    "historyEyebrow": "Historical context",
+    "sources": "Sources",
+    "reviewsEyebrow": "Told by our customers",
+    "reviewsTitle": "People who took this story home",
+    "noReviews": "No one has shared their story yet. You could be the first.",
+    "reviewsLanguage": "Reviews are shown in the customer's own words (Vietnamese).",
+    "readMore": "Read on",
+    "relatedStories": "Related stories",
+    "sameLine": "More from this collection"
+  },
+  "buy": {
+    "preorderEta": "Pre-order · expected",
+    "deposit": "{percent}% deposit ({amount})",
+    "slotsLeft": "{n} places left",
+    "addToCart": "Add to cart",
+    "buyNow": "Buy now",
+    "preorderNow": "Pre-order now",
+    "soldOut": "Sold out",
+    "notifyMe": "Tell me when the next batch opens →",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "quantity": "Quantity {n}",
+    "added": "Added to cart.",
+    "viewCart": "View cart",
+    "askZalo": "Questions? Message us on Zalo →"
+  },
+  "options": {
+    "required": "Choose or fill in \"{label}\"",
+    "invalidChoice": "\"{value}\" is no longer available",
+    "tooLong": "Up to {n} characters",
+    "unknown": "This option doesn't exist"
+  },
+  "gallery": {
+    "fullscreen": "View full screen: {alt}",
+    "viewImage": "View image {n}: {alt}",
+    "dialog": "Full-screen image viewer",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "close": "Close",
+    "prev": "Previous image",
+    "next": "Next image"
+  },
+  "reviews": {
+    "stars": "{n} out of 5 stars",
+    "verified": "Verified purchase",
+    "sample": "Sample"
+  },
+  "shop": {
+    "allLines": "All collections",
+    "linesLabel": "Collection",
+    "statusLabel": "Availability",
+    "all": "All",
+    "price": "Price",
+    "allPrices": "Any price",
+    "under1m": "Under 1,000,000 ₫",
+    "from1to5m": "1,000,000 – 5,000,000 ₫",
+    "over5m": "Over 5,000,000 ₫",
+    "sort": "Sort by",
+    "featured": "Featured",
+    "priceAsc": "Price: low → high",
+    "priceDesc": "Price: high → low",
+    "customizable": "Customizable",
+    "count": "{n} products",
+    "noMatch": "No pieces match these filters.",
+    "clearFilters": "Clear filters",
+    "categoryEyebrow": "Collection"
+  },
+  "search": {
+    "label": "Search products or stories",
+    "placeholder": "Try: piano, tank, station…",
+    "counts": "{products} products · {stories} stories",
+    "none": "No story matches “{q}” yet. Try another word, or",
+    "seeAll": "browse the whole shop"
+  },
+  "stories": {
+    "minutes": "{n} min read",
+    "back": "← Stories",
+    "productsEyebrow": "Pieces in this story",
+    "productsTitle": "Take the story home"
+  },
+  "cart": {
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "freeHint": "Add {amount} more for free shipping.",
+    "total": "Total",
+    "preorderNote": "Your cart has a pre-order — pay by bank transfer, {amount} up front (deposit plus shipping).",
+    "empty": "Your cart is empty — no story chosen yet.",
+    "explore": "Explore the shop",
+    "preorderDeposit": "Pre-order · deposit {amount}",
+    "decrease": "Decrease quantity of {name}",
+    "increase": "Increase quantity of {name}",
+    "remove": "Remove",
+    "unavailable": "An item in your cart is sold out or no longer available.",
+    "removeUnavailable": "Remove from cart",
+    "summary": "Order summary",
+    "checkout": "Proceed to checkout",
+    "continue": "← Continue browsing"
+  },
+  "checkout": {
+    "empty": "Your cart is empty, so there's nothing to check out yet.",
+    "recipient": "Recipient",
+    "name": "Full name *",
+    "phone": "Phone number *",
+    "email": "Email",
+    "emailHint": "Optional — to receive your order confirmation by email.",
+    "address": "Delivery address (Vietnam)",
+    "province": "Province / City *",
+    "provincePick": "Choose a province/city",
+    "ward": "Ward / Commune *",
+    "street": "House number, street *",
+    "note": "Note for the shop",
+    "payment": "Payment",
+    "cod": "Cash on delivery (COD)",
+    "codNote": "Pay the courier in cash.",
+    "codNotAllowed": "Not available for orders with pre-orders.",
+    "transfer": "Bank transfer",
+    "transferNote": "Transfer {amount} up front — we send the QR code and account details right after you order.",
+    "yourOrder": "Your order",
+    "submit": "Place order",
+    "sending": "Sending your order…",
+    "agreeBefore": "By placing an order, you agree to our",
+    "agreeReturns": "returns policy",
+    "agreeAnd": "and",
+    "agreePreorder": "pre-order policy"
+  },
+  "validation": {
+    "name": "Enter the recipient's name",
+    "phone": "Enter a valid Vietnamese phone number (e.g. 0912 345 678)",
+    "email": "Enter a valid email address",
+    "province": "Choose a province/city from the list",
+    "ward": "Enter the ward/commune",
+    "address": "Enter the house number and street",
+    "form": "Check the fields marked in red.",
+    "contactName": "Enter your name",
+    "contactContact": "Enter a phone number or email",
+    "contactMessage": "Write at least 10 characters"
+  },
+  "success": {
+    "notFound": "We couldn't find a recent order in this session.",
+    "backToShop": "Back to the shop",
+    "orderCode": "Order code",
+    "total": "Total",
+    "demo": "Demo: the order wasn't sent to Google Sheets because no webhook is configured.",
+    "transferTitle": "Bank transfer",
+    "transferBody": "Please transfer {amount} with the reference {code}.",
+    "qrAlt": "VietQR code to transfer {amount} for order {code}",
+    "bank": "Bank",
+    "accountNo": "Account number",
+    "accountName": "Account holder",
+    "transferLater": "We'll send the account details via Zalo/phone within a few minutes.",
+    "codBody": "We'll call to confirm before shipping. You pay on delivery.",
+    "zaloConfirm": "Confirm quickly on Zalo",
+    "readWhileWaiting": "Read a story while you wait"
+  },
+  "forms": {
+    "sending": "Sending…",
+    "networkError": "Couldn't connect. Check your connection and send again — what you typed is still here.",
+    "serverError": "The server couldn't handle the request. Try again in a few minutes.",
+    "newsletterPlaceholder": "you@example.com",
+    "subscribe": "Subscribe",
+    "subscribed": "You're subscribed. Next month's story will arrive in your inbox.",
+    "contactName": "Your name *",
+    "contactContact": "Phone or email *",
+    "contactTopic": "What do you need?",
+    "topics": {
+      "dat-lam-rieng": "Custom commission",
+      "hoi-san-pham": "Product question",
+      "hop-tac": "Partnership",
+      "khac": "Something else"
+    },
+    "message": "Message *",
+    "messagePlaceholder": "Tell us the moment you'd like made in miniature…",
+    "send": "Send message",
+    "sentTitle": "Message sent",
+    "sentBody": "The Storyteller will reply as soon as possible."
+  },
+  "contact": {
+    "channels": "Ways to reach us",
+    "messageNow": "Message now →",
+    "hotline": "Hotline",
+    "email": "Email",
+    "response": "Replies",
+    "viaZalo": "Message on Zalo",
+    "viaMessenger": "Message on Messenger",
+    "call": "Call {phone}"
+  },
+  "policy": {
+    "eyebrow": "Policies",
+    "draft": "Draft — the shop owner needs to review this before selling officially."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This story hasn't been told yet",
+    "body": "The page you're looking for isn't here, or it has moved. Head back home or browse what's in the shop.",
+    "home": "Back to home",
+    "shop": "Browse the shop"
+  },
+  "meta": {
+    "shopDescription": "Every miniature, diorama and fidget piece — in stock and on pre-order.",
+    "storiesDescription": "History, workshop stories and the inspiration behind each miniature.",
+    "aboutDescription": "Why we make miniatures, and how still objects can become a source of inspiration.",
+    "contactDescription": "Ask about a piece, commission a moment of your own, or partner with The Epoch Lens.",
+    "successTitle": "Order placed"
+  },
+  "api": {
+    "tooFast": "You're sending a little fast. Wait a minute and try again.",
+    "checkFields": "Check the highlighted fields.",
+    "emptyCart": "Your cart is empty",
+    "itemGone": "Item {n} is no longer for sale.",
+    "soldOut": "\"{name}\" just sold out. Remove it from your cart and order again.",
+    "preorderNeedsTransfer": "Orders with pre-orders must be paid by bank transfer.",
+    "orderFailed": "We couldn't send your order to the shop. Your cart is still intact — try again in a few minutes or message us on Zalo.",
+    "contactFailed": "Couldn't send. Try again in a few minutes or message us on Zalo."
+  }
+}

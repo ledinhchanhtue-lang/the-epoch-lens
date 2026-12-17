@@ -1,0 +1,126 @@
+{
+  "seoDescription": "Mô hình tí hon, diorama và đồ fidget làm tay. Không bán nhựa hay gỗ — chúng tôi bán câu chuyện trong lòng bàn tay.",
+  "home": {
+    "heroHeadline": "Mọi khoảnh khắc vĩ đại đều nằm gọn trong lòng bàn tay bạn",
+    "heroCta": "Khám phá bộ sưu tập",
+    "pianoCaption": "Có ai đó vô hình đang chơi đàn. Chạm vào phím để chơi cùng Người Tàng Hình.",
+    "pianoLink": "Xem cây đàn →",
+    "categoryHover": "Xem dòng sản phẩm →",
+    "storyEyebrow": "Story of the Month",
+    "storyCta": "Khám phá câu chuyện",
+    "featuredEyebrow": "Trong tủ trưng bày",
+    "featuredTitle": "Sản phẩm nổi bật",
+    "featuredAll": "Tất cả sản phẩm",
+    "reviewsEyebrow": "Khách hàng kể lại",
+    "reviewsTitle": "Câu chuyện tiếp theo do bạn kể",
+    "quote": "Một món đồ tí hon chỉ thật sự hoàn thành khi có người nhìn vào nó và nhớ ra một điều gì đó.",
+    "quoteLink": "Vì sao chúng tôi làm đồ tí hon →"
+  },
+  "ticker": [
+    "Không bán nhựa hay gỗ — chúng tôi bán câu chuyện trong lòng bàn tay.",
+    "Mỗi món đồ tí hon đều bắt đầu từ một khoảnh khắc có thật."
+  ],
+  "menuTagline": "Câu chuyện trong lòng bàn tay.",
+  "responseHours": "8:00 – 21:00 mỗi ngày",
+  "contactFab": {
+    "title": "Hỏi Người Kể Chuyện",
+    "body": "Hỏi về sản phẩm, đặt làm riêng hay câu chuyện sau mỗi mô hình."
+  },
+  "footer": {
+    "thesis": "Chúng tôi không bán nhựa hay gỗ.",
+    "thesisAccent": "Chúng tôi bán câu chuyện trong lòng bàn tay.",
+    "blurb": "Mô hình tí hon, diorama và đồ fidget làm tay — mỗi món là một câu chuyện.",
+    "newsletterTitle": "Story of the Month",
+    "newsletterBlurb": "Mỗi tháng một câu chuyện mới, gửi thẳng vào hộp thư của bạn."
+  },
+  "shop": {
+    "eyebrow": "Cửa hàng",
+    "title": "Nghìn lẻ một câu chuyện tí hon",
+    "intro": "Mỗi món đồ ở đây bắt đầu từ một khoảnh khắc. Chọn một dòng, một mức giá — hoặc cứ đi dạo cho đến khi một câu chuyện giữ chân bạn lại."
+  },
+  "stories": {
+    "eyebrow": "Câu chuyện",
+    "title": "Mỗi đêm một câu chuyện",
+    "intro": "Như nàng Scheherazade kể chuyện qua nghìn lẻ một đêm, chúng tôi kể về lịch sử, hậu trường và cảm hứng phía sau từng món đồ tí hon."
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Kể cho chúng tôi nghe",
+    "intro": "Muốn đặt làm riêng một khoảnh khắc, hỏi về một mô hình, hay chỉ muốn nghe thêm câu chuyện phía sau? Để lại lời nhắn — hoặc nhắn thẳng qua Zalo cho nhanh."
+  },
+  "cart": {
+    "eyebrow": "Giỏ hàng",
+    "title": "Những câu chuyện bạn đã chọn"
+  },
+  "checkout": {
+    "eyebrow": "Đặt hàng",
+    "title": "Gửi câu chuyện về nhà bạn"
+  },
+  "search": {
+    "eyebrow": "Tìm kiếm",
+    "title": "Bạn đang tìm câu chuyện nào?"
+  },
+  "orderSuccess": {
+    "eyebrow": "Đã nhận đơn",
+    "title": "Câu chuyện của bạn đang được gói lại"
+  },
+  "about": {
+    "eyebrow": "Về chúng tôi",
+    "title": "Chúng tôi không bán nhựa hay gỗ",
+    "quote": "Chúng tôi bán câu chuyện trong lòng bàn tay.",
+    "intro": "The Epoch Lens — Tí Hon Kể Chuyện — bắt đầu từ một ý nghĩ đơn giản: nàng Scheherazade giữ được mạng sống và trái tim nhà vua chỉ bằng những câu chuyện kể mỗi đêm. Nếu câu chuyện có sức mạnh như vậy, nó xứng đáng có một hình hài để cầm trong tay.",
+    "chapters": [
+      {
+        "eyebrow": "Tại sao lại là đồ tí hon?",
+        "title": "Thu nhỏ để nhìn rõ hơn",
+        "body": "Khi một khoảnh khắc được thu lại vừa lòng bàn tay, người ta buộc phải cúi xuống, nhìn gần, và chậm lại. Đồ tí hon không làm thế giới nhỏ đi — nó khiến ta chú ý tới những điều vốn bị bỏ qua: một vệt bùn, một ô cửa sáng đèn, một người đứng lại trên sân ga.",
+        "image": "/media/placeholder/cover-ve-chung-toi-tai-sao.svg",
+        "imageAlt": "Bàn tay nâng một ngôi nhà tí hon có cửa sổ sáng đèn"
+      },
+      {
+        "eyebrow": "Tầm nhìn",
+        "title": "Vật vô tri, câu chuyện có hồn",
+        "body": "Chúng tôi tin mọi món đồ đều có thể trở thành nguồn cảm hứng nếu nó mang theo một câu chuyện thật. Vì vậy mỗi sản phẩm đều đi kèm Lời tự sự của Người Kể Chuyện — để bạn không chỉ sở hữu một mô hình, mà còn giữ lại một khoảnh khắc.",
+        "image": "/media/placeholder/cover-ve-chung-toi-tam-nhin.svg",
+        "imageAlt": "Diorama nhỏ đặt trên giá sách cạnh những cuốn sách cũ"
+      },
+      {
+        "eyebrow": "Người làm",
+        "title": "Một xưởng nhỏ, những đôi tay kiên nhẫn",
+        "body": "Mỗi món đồ đi qua tay người làm từ khâu chọn vật liệu đến lớp sơn cuối cùng. Có món mất ba ngày, có món mất ba tháng. Chúng tôi không vội — vì một câu chuyện kể vội thì không ai nhớ.",
+        "image": "/media/placeholder/cover-ve-chung-toi-xuong.svg",
+        "imageAlt": "Bàn làm việc của nghệ nhân với cọ, kẹp và mô hình đang sơn dở"
+      }
+    ],
+    "ctaTitle": "Câu chuyện tiếp theo là của bạn",
+    "ctaBody": "Ghé cửa hàng để chọn một câu chuyện đã kể sẵn — hoặc nhắn cho chúng tôi để đặt làm riêng một khoảnh khắc của bạn.",
+    "ctaShop": "Vào cửa hàng",
+    "ctaCustom": "Đặt làm riêng"
+  },
+  "policies": {
+    "van-chuyen": {
+      "title": "Chính sách vận chuyển",
+      "menuLabel": "Vận chuyển",
+      "draft": true,
+      "body": "Chúng tôi giao hàng toàn quốc qua đơn vị vận chuyển uy tín. Phí giao hàng đồng giá **{phi_ship}**, miễn phí cho đơn từ **{mien_phi_tu}**.\n\n## Thời gian giao\n\nHàng sẵn: 2–5 ngày làm việc tuỳ khu vực. Hàng đặt trước: theo tháng dự kiến ghi trên trang sản phẩm.\n\n## Đóng gói\n\nMỗi món đồ được cố định trong hộp nhiều lớp, có mút định hình. Diorama lớn được đóng thùng gỗ riêng.\n\n> Bạn nên quay video lúc mở hộp để thuận tiện xử lý nếu hàng bị va đập trong quá trình vận chuyển."
+    },
+    "doi-tra": {
+      "title": "Chính sách đổi trả",
+      "menuLabel": "Đổi trả",
+      "draft": true,
+      "body": "Chúng tôi nhận đổi trả trong **7 ngày** kể từ khi bạn nhận hàng nếu sản phẩm bị lỗi do sản xuất hoặc hư hại khi vận chuyển.\n\n## Điều kiện\n\nSản phẩm còn nguyên hộp, có video mở hộp. Sản phẩm tuỳ biến theo yêu cầu (khắc tên, bài hát riêng…) chỉ đổi khi lỗi từ phía chúng tôi.\n\n## Cách thực hiện\n\nNhắn Zalo hoặc gọi hotline **{hotline}** kèm mã đơn và hình ảnh/video. Chúng tôi phản hồi trong 24 giờ."
+    },
+    "dat-truoc": {
+      "title": "Chính sách đặt trước",
+      "menuLabel": "Đặt trước & đặt cọc",
+      "draft": true,
+      "body": "Một số mô hình được chế tác theo đợt nhỏ. Khi đặt trước, bạn giữ một suất trong đợt đó.\n\n## Đặt cọc\n\nĐơn đặt trước cần cọc theo tỷ lệ ghi trên trang sản phẩm (thường **50%**) qua chuyển khoản. Phần còn lại thanh toán khi hàng sẵn sàng giao.\n\n## Thay đổi lịch\n\nNếu đợt chế tác chậm hơn **30 ngày** so với dự kiến, bạn có thể huỷ và được hoàn **100% tiền cọc**.\n\n## Huỷ đơn\n\nBạn có thể huỷ trong 7 ngày sau khi đặt cọc và nhận lại toàn bộ tiền cọc. Sau thời gian này, tiền cọc được giữ lại để bù chi phí vật liệu đã chuẩn bị."
+    },
+    "bao-mat": {
+      "title": "Chính sách bảo mật",
+      "menuLabel": "Bảo mật",
+      "draft": true,
+      "body": "Chúng tôi chỉ thu thập thông tin cần để giao hàng và liên hệ với bạn: họ tên, số điện thoại, địa chỉ, email (nếu có).\n\n## Sử dụng thông tin\n\nThông tin chỉ dùng để xử lý đơn, giao hàng và chăm sóc sau bán. Chúng tôi không bán hay chia sẻ cho bên thứ ba ngoài đơn vị vận chuyển.\n\n## Liên hệ\n\nMuốn xem hoặc xoá thông tin của bạn, gửi email tới **{email}**."
+    }
+  }
+}

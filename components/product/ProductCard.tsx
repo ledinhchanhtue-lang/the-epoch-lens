@@ -1,15 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { CardProduct } from "@/lib/content/schema";
-import { formatVnd } from "@/lib/format";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { SampleTag, StatusBadge } from "@/components/ui/StatusBadge";
 
 export function ProductCard({ product, priority = false }: { product: CardProduct; priority?: boolean }) {
+  const { href, vnd } = useI18n();
   const images = product.media.filter((m) => m.type === "image");
   const [first, second] = images.length ? images : product.media;
   return (
     <article className="group">
-      <Link href={`/san-pham/${product.slug}`} className="block focus-visible:outline-offset-4">
+      <Link href={href(`/san-pham/${product.slug}`)} className="block focus-visible:outline-offset-4">
         <div className="arch relative aspect-[4/5] overflow-hidden border border-gold/25 bg-surface">
           {first && (
             <Image
@@ -45,9 +48,9 @@ export function ProductCard({ product, priority = false }: { product: CardProduc
           <p className="serif-note mt-1 text-[1.08rem] text-muted">{product.hook}</p>
           <p className="mt-2 text-sm font-medium tracking-wide text-ivory">
             {product.compareAtPrice && (
-              <s className="mr-2 text-muted">{formatVnd(product.compareAtPrice)}</s>
+              <s className="mr-2 text-muted">{vnd(product.compareAtPrice)}</s>
             )}
-            {formatVnd(product.price)}
+            {vnd(product.price)}
           </p>
         </div>
       </Link>

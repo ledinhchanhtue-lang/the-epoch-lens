@@ -1,27 +1,23 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { CardProduct } from "@/lib/content/schema";
 
 /** Bộ lọc lưu trên URL (?trang-thai=…&gia=…) để chia sẻ được link đã lọc. */
-const STATUS = [
-  { v: "", label: "Tất cả" },
-  { v: "ready", label: "Sẵn hàng" },
-  { v: "preorder", label: "Đặt trước" },
-  { v: "soldout", label: "Hết hàng" },
-];
+const STATUS = ["", "ready", "preorder", "soldout"] as const;
 const PRICE = [
-  { v: "", label: "Mọi mức giá", test: () => true },
-  { v: "duoi-1tr", label: "Dưới 1 triệu", test: (n: number) => n < 1_000_000 },
-  { v: "1-5tr", label: "1 – 5 triệu", test: (n: number) => n >= 1_000_000 && n <= 5_000_000 },
-  { v: "tren-5tr", label: "Trên 5 triệu", test: (n: number) => n > 5_000_000 },
-];
+  { v: "", key: "allPrices", test: () => true },
+  { v: "duoi-1tr", key: "under1m", test: (n: number) => n < 1_000_000 },
+  { v: "1-5tr", key: "from1to5m", test: (n: number) => n >= 1_000_000 && n <= 5_000_000 },
+  { v: "tren-5tr", key: "over5m", test: (n: number) => n > 5_000_000 },
+] as const;
 const SORT = [
-  { v: "", label: "Nổi bật" },
-  { v: "gia-tang", label: "Giá thấp → cao" },
-  { v: "gia-giam", label: "Giá cao → thấp" },
-];
+  { v: "", key: "featured" },
+  { v: "gia-tang", key: "priceAsc" },
+  { v: "gia-giam", key: "priceDesc" },
+] as const;
 
 const URL_EVENT = "tel-url-change";
 function subscribe(cb: () => void) {
@@ -40,6 +36,7 @@ export function ShopBrowser({
   products: CardProduct[];
   categories?: { slug: string; name: string }[];
 }) {
+  const { t, fill } = useI18n();
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
   const q = new URLSearchParams(search);
   const f = {
@@ -63,7 +60,7 @@ export function ShopBrowser({
     window.dispatchEvent(new Event(URL_EVENT));
   };
 
-  const priceTest = PRICE.find((p) => p.v === f.gia)?.test ?? (() => true);
+  const priceTest: (n: number) => boolean = PRICE.find((p) => p.v === f.gia)?.test ?? (() => true);
   let list = products.filter(
     (p) =>
       (!f.dong || p.category === f.dong) &&
@@ -85,9 +82,9 @@ export function ShopBrowser({
     <div>
       <div className="space-y-4 border-y border-line py-5">
         {categories && (
-          <div role="group" aria-label="Dòng sản phẩm" className="flex flex-wrap gap-2">
+          <div role="group" aria-label={t.shop.linesLabel} className="flex flex-wrap gap-2">
             <button type="button" aria-pressed={!f.dong} onClick={() => update("dong", "")} className={chip(!f.dong)}>
-              Mọi dòng
+              {t.shop.allLines}
             </button>
             {categories.map((c) => (
               <button key={c.slug} type="button" aria-pressed={f.dong === c.slug} onClick={() => update("dong", c.slug)} className={chip(f.dong === c.slug)}>
@@ -96,40 +93,40 @@ export function ShopBrowser({
             ))}
           </div>
         )}
-        <div role="group" aria-label="Trạng thái" className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t.shop.statusLabel} className="flex flex-wrap gap-2">
           {STATUS.map((s) => (
-            <button key={s.v} type="button" aria-pressed={f.status === s.v} onClick={() => update("trang-thai", s.v)} className={chip(f.status === s.v)}>
-              {s.label}
+            <button key={s} type="button" aria-pressed={f.status === s} onClick={() => update("trang-thai", s)} className={chip(f.status === s)}>
+              {s ? t.status[s] : t.shop.all}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           <label className="flex items-center gap-2 text-muted">
-            Giá
+            {t.shop.price}
             <select value={f.gia} onChange={(e) => update("gia", e.target.value)} className="min-h-10 border border-muted/60 bg-canvas px-2 text-ivory focus:border-gold focus:outline-none">
               {PRICE.map((p) => (
                 <option key={p.v} value={p.v}>
-                  {p.label}
+                  {t.shop[p.key]}
                 </option>
               ))}
             </select>
           </label>
           <label className="flex items-center gap-2 text-muted">
-            Sắp xếp
+            {t.shop.sort}
             <select value={f.sort} onChange={(e) => update("sap-xep", e.target.value)} className="min-h-10 border border-muted/60 bg-canvas px-2 text-ivory focus:border-gold focus:outline-none">
               {SORT.map((s) => (
                 <option key={s.v} value={s.v}>
-                  {s.label}
+                  {t.shop[s.key]}
                 </option>
               ))}
             </select>
           </label>
           <label className="flex cursor-pointer items-center gap-2 text-ivory/80">
             <input type="checkbox" checked={f.tuyBien} onChange={(e) => update("tuy-bien", e.target.checked ? "1" : "")} className="size-4 accent-gold" />
-            Có tuỳ biến
+            {t.shop.customizable}
           </label>
           <p className="ml-auto text-muted" aria-live="polite">
-            {list.length} sản phẩm
+            {fill(t.shop.count, { n: list.length })}
           </p>
         </div>
       </div>
@@ -142,10 +139,10 @@ export function ShopBrowser({
         </div>
       ) : (
         <div className="py-20 text-center">
-          <p className="text-ivory/80">Không có sản phẩm nào khớp bộ lọc này.</p>
+          <p className="text-ivory/80">{t.shop.noMatch}</p>
           {filtered && (
             <button type="button" onClick={clear} className="mt-4 text-sm text-gold underline underline-offset-4">
-              Xoá bộ lọc
+              {t.shop.clearFilters}
             </button>
           )}
         </div>

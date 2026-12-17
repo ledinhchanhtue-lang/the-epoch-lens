@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 /**
  * "Người Tàng Hình" — bàn phím 2 quãng tám tự nhấn theo một giai điệu (chỉ hình, không tiếng),
@@ -8,22 +9,21 @@ import { useCallback, useEffect, useRef } from "react";
  * Giảm chuyển động → không tự chơi.
  */
 
-const WHITE = ["Đô", "Rê", "Mi", "Fa", "Sol", "La", "Si"];
 const WHITE_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 const BLACK_AFTER = [0, 1, 3, 4, 5]; // phím đen nằm sau phím trắng thứ i trong quãng tám
-const BLACK_NAMES = ["Đô thăng", "Rê thăng", "Fa thăng", "Sol thăng", "La thăng"];
 const OCTAVES = 2;
 const BASE_MIDI = 60; // Đô 4
 
-type Key = { id: string; midi: number; label: string; black: boolean; whiteIndex: number };
+/** name: vị trí trong danh sách tên nốt (content/ui → piano.white / piano.black) */
+type Key = { id: string; midi: number; name: number; octave: number; black: boolean; whiteIndex: number };
 
 const KEYS: Key[] = [];
 for (let o = 0; o < OCTAVES; o++) {
-  WHITE.forEach((name, i) =>
-    KEYS.push({ id: `w${o * 7 + i}`, midi: BASE_MIDI + o * 12 + WHITE_SEMITONES[i], label: `${name} ${o + 4}`, black: false, whiteIndex: o * 7 + i }),
+  WHITE_SEMITONES.forEach((semi, i) =>
+    KEYS.push({ id: `w${o * 7 + i}`, midi: BASE_MIDI + o * 12 + semi, name: i, octave: o + 4, black: false, whiteIndex: o * 7 + i }),
   );
   BLACK_AFTER.forEach((i, b) =>
-    KEYS.push({ id: `b${o * 5 + b}`, midi: BASE_MIDI + o * 12 + WHITE_SEMITONES[i] + 1, label: `${BLACK_NAMES[b]} ${o + 4}`, black: true, whiteIndex: o * 7 + i }),
+    KEYS.push({ id: `b${o * 5 + b}`, midi: BASE_MIDI + o * 12 + WHITE_SEMITONES[i] + 1, name: b, octave: o + 4, black: true, whiteIndex: o * 7 + i }),
   );
 }
 const WHITE_COUNT = OCTAVES * 7;
@@ -45,6 +45,8 @@ const MELODY: [number, number][] = [
 const BEAT_MS = 420;
 
 export function GhostPiano({ className = "" }: { className?: string }) {
+  const { t } = useI18n();
+  const label = (k: Key) => `${(k.black ? t.piano.black : t.piano.white)[k.name]} ${k.octave}`;
   const rootRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<{ ctx: AudioContext; out: GainNode } | null>(null);
   const lastHuman = useRef(0);
@@ -137,7 +139,7 @@ export function GhostPiano({ className = "" }: { className?: string }) {
       ref={rootRef}
       role="group"
       tabIndex={0}
-      aria-label="Đàn piano tí hon. Bấm vào phím, hoặc chọn đàn rồi gõ các phím A S D F G H J K để chơi."
+      aria-label={t.piano.label}
       onKeyDown={onKeyDown}
       className={`group/piano relative select-none [perspective:1100px] focus-visible:outline-offset-8 ${className}`}
     >
@@ -151,7 +153,7 @@ export function GhostPiano({ className = "" }: { className?: string }) {
               type="button"
               tabIndex={-1}
               data-midi={k.midi}
-              aria-label={k.label}
+              aria-label={label(k)}
               onPointerDown={(e) => {
                 e.preventDefault();
                 play(k.midi);
@@ -165,7 +167,7 @@ export function GhostPiano({ className = "" }: { className?: string }) {
               type="button"
               tabIndex={-1}
               data-midi={k.midi}
-              aria-label={k.label}
+              aria-label={label(k)}
               onPointerDown={(e) => {
                 e.preventDefault();
                 play(k.midi);

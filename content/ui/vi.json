@@ -1,0 +1,299 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "shop": "Cửa hàng",
+    "stories": "Câu chuyện",
+    "about": "Về chúng tôi",
+    "contact": "Liên hệ"
+  },
+  "a11y": {
+    "skip": "Bỏ qua tới nội dung chính",
+    "homeLink": "The Epoch Lens — về trang chủ",
+    "mainNav": "Điều hướng chính",
+    "search": "Tìm kiếm",
+    "cart": "Giỏ hàng, {n} sản phẩm",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "menu": "Menu",
+    "ticker": "Trích dẫn từ các câu chuyện",
+    "quickContact": "Liên hệ nhanh",
+    "breadcrumb": "Đường dẫn",
+    "productLines": "Ba dòng sản phẩm"
+  },
+  "prefs": {
+    "theme": "Giao diện",
+    "dark": "Tối",
+    "light": "Sáng",
+    "toDark": "Chuyển sang giao diện tối",
+    "toLight": "Chuyển sang giao diện sáng",
+    "language": "Ngôn ngữ"
+  },
+  "footer": {
+    "shop": "Cửa hàng",
+    "allProducts": "Tất cả sản phẩm",
+    "info": "Thông tin",
+    "policies": "Chính sách"
+  },
+  "status": {
+    "ready": "Sẵn hàng",
+    "preorder": "Đặt trước",
+    "soldout": "Hết hàng",
+    "sample": "Mẫu"
+  },
+  "topics": {
+    "lich-su": "Lịch sử",
+    "hau-truong": "Hậu trường chế tác",
+    "cam-hung": "Cảm hứng"
+  },
+  "home": {
+    "featuredTabs": "Lọc sản phẩm nổi bật",
+    "emptyTab": "Chưa có sản phẩm ở mục này."
+  },
+  "piano": {
+    "label": "Đàn piano tí hon. Bấm vào phím, hoặc chọn đàn rồi gõ các phím A S D F G H J K để chơi.",
+    "white": [
+      "Đô",
+      "Rê",
+      "Mi",
+      "Fa",
+      "Sol",
+      "La",
+      "Si"
+    ],
+    "black": [
+      "Đô thăng",
+      "Rê thăng",
+      "Fa thăng",
+      "Sol thăng",
+      "La thăng"
+    ]
+  },
+  "product": {
+    "reviewCount": "{n} người kể lại",
+    "specs": {
+      "size": "Kích thước",
+      "scale": "Tỷ lệ",
+      "material": "Chất liệu",
+      "leadTime": "Thời gian giao",
+      "care": "Bảo quản"
+    },
+    "noteEyebrow": "The Storyteller's Note",
+    "noteTitle": "Lời tự sự của Người Kể Chuyện",
+    "journeyEyebrow": "Product Journey",
+    "journeyTitle": "Hành trình chế tác",
+    "historyEyebrow": "Bối cảnh lịch sử",
+    "sources": "Nguồn tư liệu",
+    "reviewsEyebrow": "Khách hàng kể lại",
+    "reviewsTitle": "Những người đã mang câu chuyện này về nhà",
+    "noReviews": "Chưa có ai kể lại. Bạn có thể là người đầu tiên.",
+    "reviewsLanguage": "Đánh giá được giữ nguyên lời khách viết.",
+    "readMore": "Đọc tiếp",
+    "relatedStories": "Câu chuyện liên quan",
+    "sameLine": "Cùng dòng sản phẩm"
+  },
+  "buy": {
+    "preorderEta": "Đặt trước · giao dự kiến",
+    "deposit": "đặt cọc {percent}% ({amount})",
+    "slotsLeft": "còn {n} suất",
+    "addToCart": "Thêm vào giỏ",
+    "buyNow": "Mua ngay",
+    "preorderNow": "Đặt trước ngay",
+    "soldOut": "Đã bán hết",
+    "notifyMe": "Báo cho tôi khi có đợt mới →",
+    "decrease": "Giảm số lượng",
+    "increase": "Tăng số lượng",
+    "quantity": "Số lượng {n}",
+    "added": "Đã thêm vào giỏ.",
+    "viewCart": "Xem giỏ hàng",
+    "askZalo": "Cần hỏi thêm? Nhắn qua Zalo →"
+  },
+  "options": {
+    "required": "Chọn hoặc điền \"{label}\"",
+    "invalidChoice": "Lựa chọn \"{value}\" không còn hợp lệ",
+    "tooLong": "Tối đa {n} ký tự",
+    "unknown": "Tuỳ chọn không tồn tại"
+  },
+  "gallery": {
+    "fullscreen": "Xem toàn màn hình: {alt}",
+    "viewImage": "Xem ảnh {n}: {alt}",
+    "dialog": "Xem ảnh toàn màn hình",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "close": "Đóng",
+    "prev": "Ảnh trước",
+    "next": "Ảnh tiếp theo"
+  },
+  "reviews": {
+    "stars": "{n} trên 5 sao",
+    "verified": "Đã mua hàng",
+    "sample": "Mẫu"
+  },
+  "shop": {
+    "allLines": "Mọi dòng",
+    "linesLabel": "Dòng sản phẩm",
+    "statusLabel": "Trạng thái",
+    "all": "Tất cả",
+    "price": "Giá",
+    "allPrices": "Mọi mức giá",
+    "under1m": "Dưới 1 triệu",
+    "from1to5m": "1 – 5 triệu",
+    "over5m": "Trên 5 triệu",
+    "sort": "Sắp xếp",
+    "featured": "Nổi bật",
+    "priceAsc": "Giá thấp → cao",
+    "priceDesc": "Giá cao → thấp",
+    "customizable": "Có tuỳ biến",
+    "count": "{n} sản phẩm",
+    "noMatch": "Không có sản phẩm nào khớp bộ lọc này.",
+    "clearFilters": "Xoá bộ lọc",
+    "categoryEyebrow": "Dòng sản phẩm"
+  },
+  "search": {
+    "label": "Tìm sản phẩm hoặc câu chuyện",
+    "placeholder": "Thử: piano, xe tăng, nhà ga…",
+    "counts": "{products} sản phẩm · {stories} câu chuyện",
+    "none": "Chưa có câu chuyện nào khớp “{q}”. Thử từ khác, hoặc",
+    "seeAll": "xem toàn bộ cửa hàng"
+  },
+  "stories": {
+    "minutes": "{n} phút đọc",
+    "back": "← Câu chuyện",
+    "productsEyebrow": "Sản phẩm trong câu chuyện này",
+    "productsTitle": "Mang câu chuyện về nhà"
+  },
+  "cart": {
+    "subtotal": "Tạm tính",
+    "shipping": "Vận chuyển",
+    "free": "Miễn phí",
+    "freeHint": "Mua thêm {amount} để được miễn phí vận chuyển.",
+    "total": "Tổng cộng",
+    "preorderNote": "Giỏ có hàng đặt trước — thanh toán bằng chuyển khoản, cần chuyển trước {amount} (gồm tiền cọc và phí ship).",
+    "empty": "Giỏ hàng đang trống — chưa có câu chuyện nào được chọn.",
+    "explore": "Khám phá cửa hàng",
+    "preorderDeposit": "Đặt trước · cọc {amount}",
+    "decrease": "Giảm số lượng {name}",
+    "increase": "Tăng số lượng {name}",
+    "remove": "Xoá",
+    "unavailable": "Một sản phẩm trong giỏ đã hết hàng hoặc không còn bán.",
+    "removeUnavailable": "Bỏ khỏi giỏ",
+    "summary": "Tóm tắt đơn",
+    "checkout": "Tiến hành đặt hàng",
+    "continue": "← Tiếp tục xem sản phẩm"
+  },
+  "checkout": {
+    "empty": "Giỏ hàng đang trống nên chưa thể đặt hàng.",
+    "recipient": "Người nhận",
+    "name": "Họ tên *",
+    "phone": "Số điện thoại *",
+    "email": "Email",
+    "emailHint": "Không bắt buộc — để nhận xác nhận đơn qua email.",
+    "address": "Địa chỉ giao hàng",
+    "province": "Tỉnh / Thành phố *",
+    "provincePick": "Chọn tỉnh/thành",
+    "ward": "Phường / Xã *",
+    "street": "Số nhà, tên đường *",
+    "note": "Ghi chú cho shop",
+    "payment": "Thanh toán",
+    "cod": "Thanh toán khi nhận hàng (COD)",
+    "codNote": "Trả tiền mặt cho người giao hàng.",
+    "codNotAllowed": "Không áp dụng cho đơn có hàng đặt trước.",
+    "transfer": "Chuyển khoản ngân hàng",
+    "transferNote": "Chuyển trước {amount} — shop gửi mã QR và thông tin tài khoản ngay sau khi đặt.",
+    "yourOrder": "Đơn của bạn",
+    "submit": "Đặt hàng",
+    "sending": "Đang gửi đơn…",
+    "agreeBefore": "Bằng việc đặt hàng, bạn đồng ý với",
+    "agreeReturns": "chính sách đổi trả",
+    "agreeAnd": "và",
+    "agreePreorder": "đặt trước"
+  },
+  "validation": {
+    "name": "Nhập họ tên người nhận",
+    "phone": "Số điện thoại chưa đúng (vd: 0912 345 678)",
+    "email": "Email chưa đúng định dạng",
+    "province": "Chọn tỉnh/thành trong danh sách",
+    "ward": "Nhập phường/xã",
+    "address": "Nhập số nhà, tên đường",
+    "form": "Kiểm tra lại các ô được đánh dấu đỏ.",
+    "contactName": "Nhập tên của bạn",
+    "contactContact": "Nhập số điện thoại hoặc email",
+    "contactMessage": "Nội dung ít nhất 10 ký tự"
+  },
+  "success": {
+    "notFound": "Không tìm thấy đơn vừa đặt trong phiên này.",
+    "backToShop": "Về cửa hàng",
+    "orderCode": "Mã đơn",
+    "total": "Tổng",
+    "demo": "Bản demo: đơn chưa được gửi về Google Sheet vì chưa cấu hình webhook.",
+    "transferTitle": "Chuyển khoản",
+    "transferBody": "Vui lòng chuyển {amount} với nội dung {code}.",
+    "qrAlt": "Mã VietQR chuyển {amount} cho đơn {code}",
+    "bank": "Ngân hàng",
+    "accountNo": "Số tài khoản",
+    "accountName": "Chủ tài khoản",
+    "transferLater": "Shop sẽ gửi thông tin tài khoản qua Zalo/SĐT trong vài phút.",
+    "codBody": "Shop sẽ gọi xác nhận trước khi giao. Bạn thanh toán khi nhận hàng.",
+    "zaloConfirm": "Xác nhận nhanh qua Zalo",
+    "readWhileWaiting": "Đọc câu chuyện trong lúc chờ"
+  },
+  "forms": {
+    "sending": "Đang gửi…",
+    "networkError": "Không kết nối được. Kiểm tra mạng rồi bấm gửi lại — thông tin bạn nhập vẫn còn.",
+    "serverError": "Máy chủ chưa xử lý được yêu cầu. Thử lại sau ít phút.",
+    "newsletterPlaceholder": "email@cua-ban.vn",
+    "subscribe": "Đăng ký",
+    "subscribed": "Đã đăng ký. Câu chuyện tháng tới sẽ đến hộp thư của bạn.",
+    "contactName": "Tên của bạn *",
+    "contactContact": "SĐT hoặc email *",
+    "contactTopic": "Bạn cần gì?",
+    "topics": {
+      "dat-lam-rieng": "Đặt làm riêng",
+      "hoi-san-pham": "Hỏi về sản phẩm",
+      "hop-tac": "Hợp tác",
+      "khac": "Khác"
+    },
+    "message": "Lời nhắn *",
+    "messagePlaceholder": "Kể cho chúng tôi khoảnh khắc bạn muốn thu nhỏ…",
+    "send": "Gửi lời nhắn",
+    "sentTitle": "Đã gửi lời nhắn",
+    "sentBody": "Người Kể Chuyện sẽ trả lời bạn sớm nhất có thể."
+  },
+  "contact": {
+    "channels": "Kênh liên hệ",
+    "messageNow": "Nhắn ngay →",
+    "hotline": "Hotline",
+    "email": "Email",
+    "response": "Phản hồi",
+    "viaZalo": "Nhắn qua Zalo",
+    "viaMessenger": "Nhắn qua Messenger",
+    "call": "Gọi {phone}"
+  },
+  "policy": {
+    "eyebrow": "Chính sách",
+    "draft": "Nội dung tạm — chủ shop cần rà soát trước khi bán chính thức."
+  },
+  "notFound": {
+    "eyebrow": "Lỗi 404",
+    "title": "Câu chuyện này chưa được kể",
+    "body": "Trang bạn tìm không có ở đây, hoặc đã đổi địa chỉ. Bạn có thể quay về trang chủ hoặc xem các sản phẩm đang có.",
+    "home": "Về trang chủ",
+    "shop": "Xem cửa hàng"
+  },
+  "meta": {
+    "shopDescription": "Tất cả mô hình tí hon, diorama và đồ fidget — sẵn hàng và đặt trước.",
+    "storiesDescription": "Lịch sử, hậu trường chế tác và cảm hứng phía sau mỗi món đồ tí hon.",
+    "aboutDescription": "Vì sao chúng tôi làm đồ tí hon, và triết lý biến vật vô tri thành nguồn cảm hứng.",
+    "contactDescription": "Hỏi về sản phẩm, đặt làm riêng một khoảnh khắc của bạn, hoặc hợp tác cùng The Epoch Lens.",
+    "successTitle": "Đặt hàng thành công"
+  },
+  "api": {
+    "tooFast": "Bạn gửi hơi nhanh. Đợi một phút rồi thử lại.",
+    "checkFields": "Kiểm tra lại các ô được đánh dấu.",
+    "emptyCart": "Giỏ hàng trống",
+    "itemGone": "Sản phẩm thứ {n} không còn bán.",
+    "soldOut": "\"{name}\" vừa hết hàng. Bỏ khỏi giỏ rồi đặt lại.",
+    "preorderNeedsTransfer": "Đơn có hàng đặt trước cần thanh toán bằng chuyển khoản.",
+    "orderFailed": "Chưa gửi được đơn tới shop. Giỏ hàng vẫn còn nguyên — thử lại sau ít phút hoặc nhắn Zalo.",
+    "contactFailed": "Chưa gửi được. Thử lại sau ít phút hoặc nhắn qua Zalo."
+  }
+}

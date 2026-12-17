@@ -1,0 +1,127 @@
+{
+  "seoDescription": "Handmade miniatures, dioramas and fidget pieces. We don't sell plastic or wood — we sell stories that fit in the palm of your hand.",
+  "home": {
+    "heroHeadline": "Every great moment fits in the palm of your hand",
+    "heroCta": "Explore the collection",
+    "pianoCaption": "Someone invisible is playing. Touch the keys to play along with the Invisible Pianist.",
+    "pianoLink": "See the piano →",
+    "categoryHover": "View the collection →",
+    "storyEyebrow": "Story of the Month",
+    "storyCta": "Read the story",
+    "featuredEyebrow": "In the display cabinet",
+    "featuredTitle": "Featured pieces",
+    "featuredAll": "All products",
+    "reviewsEyebrow": "Told by our customers",
+    "reviewsTitle": "The next story is yours to tell",
+    "quote": "A miniature is only truly finished when someone looks at it and remembers something.",
+    "quoteLink": "Why we make miniatures →"
+  },
+  "ticker": [
+    "We don't sell plastic or wood — we sell stories that fit in your hand.",
+    "Every miniature begins with a moment that really happened."
+  ],
+  "menuTagline": "Stories in the palm of your hand.",
+  "responseHours": "8:00 – 21:00 daily (Vietnam time)",
+  "contactFab": {
+    "title": "Ask the Storyteller",
+    "body": "Questions about a piece, a custom commission, or the story behind a model."
+  },
+  "footer": {
+    "thesis": "We don't sell plastic or wood.",
+    "thesisAccent": "We sell stories that fit in the palm of your hand.",
+    "blurb": "Handmade miniatures, dioramas and fidget pieces — each one a story.",
+    "newsletterTitle": "Story of the Month",
+    "newsletterBlurb": "One new story every month, straight to your inbox."
+  },
+  "shop": {
+    "eyebrow": "Shop",
+    "title": "A thousand and one tiny stories",
+    "intro": "Every piece here begins with a moment. Pick a collection or a price range — or simply wander until a story makes you stay."
+  },
+  "stories": {
+    "eyebrow": "Stories",
+    "title": "A story for every night",
+    "intro": "Like Scheherazade telling tales across a thousand and one nights, we share the history, the workshop and the inspiration behind each miniature."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Tell us your story",
+    "intro": "Want a moment of your own made in miniature, have a question about a model, or simply want the story behind it? Leave a message — or reach us on Zalo for a quicker reply."
+  },
+  "cart": {
+    "eyebrow": "Cart",
+    "title": "The stories you've chosen"
+  },
+  "checkout": {
+    "eyebrow": "Checkout",
+    "title": "Send the story home",
+    "intro": "We currently ship within Vietnam only."
+  },
+  "search": {
+    "eyebrow": "Search",
+    "title": "Which story are you looking for?"
+  },
+  "orderSuccess": {
+    "eyebrow": "Order received",
+    "title": "Your story is being wrapped"
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "We don't sell plastic or wood",
+    "quote": "We sell stories that fit in the palm of your hand.",
+    "intro": "The Epoch Lens — Tí Hon Kể Chuyện, \"tiny ones telling stories\" — began with a simple thought: Scheherazade saved her life and won the king's heart with nothing but the stories she told each night. If stories hold that kind of power, they deserve a shape you can hold.",
+    "chapters": [
+      {
+        "eyebrow": "Why miniatures?",
+        "title": "Smaller, so you see more",
+        "body": "When a moment is shrunk to fit in your palm, you have to lean in, look closer and slow down. Miniatures don't make the world smaller — they make us notice what we usually miss: a streak of mud, a lit window, someone lingering on a platform.",
+        "image": "/media/placeholder/cover-ve-chung-toi-tai-sao.svg",
+        "imageAlt": "A hand holding a tiny house with a glowing window"
+      },
+      {
+        "eyebrow": "Our vision",
+        "title": "Still objects, living stories",
+        "body": "We believe any object can become a source of inspiration if it carries a true story. That's why every piece comes with a Storyteller's Note — so you don't just own a model, you keep a moment.",
+        "image": "/media/placeholder/cover-ve-chung-toi-tam-nhin.svg",
+        "imageAlt": "A small diorama on a bookshelf beside old books"
+      },
+      {
+        "eyebrow": "The makers",
+        "title": "A small workshop, patient hands",
+        "body": "Every piece passes through our hands, from choosing materials to the final coat of paint. Some take three days, some take three months. We don't rush — because a story told in a hurry is a story nobody remembers.",
+        "image": "/media/placeholder/cover-ve-chung-toi-xuong.svg",
+        "imageAlt": "A maker's workbench with brushes, clamps and a half-painted model"
+      }
+    ],
+    "ctaTitle": "The next story is yours",
+    "ctaBody": "Visit the shop to choose a story already told — or message us to commission a moment of your own.",
+    "ctaShop": "Visit the shop",
+    "ctaCustom": "Commission a piece"
+  },
+  "policies": {
+    "van-chuyen": {
+      "title": "Shipping policy",
+      "menuLabel": "Shipping",
+      "draft": true,
+      "body": "We ship nationwide within Vietnam with trusted carriers. Shipping is a flat **{phi_ship}**, free for orders from **{mien_phi_tu}**.\n\n## Delivery time\n\nIn-stock pieces: 2–5 business days depending on your area. Pre-orders: the estimated month shown on the product page.\n\n## Packaging\n\nEvery piece is secured in a multi-layer box with fitted foam. Large dioramas ship in their own wooden crate.\n\n> We recommend filming your unboxing so any shipping damage can be handled quickly."
+    },
+    "doi-tra": {
+      "title": "Returns policy",
+      "menuLabel": "Returns",
+      "draft": true,
+      "body": "We accept returns within **7 days** of delivery if a piece has a manufacturing defect or was damaged in transit.\n\n## Conditions\n\nThe piece must be in its original box, with an unboxing video. Custom pieces (engraving, personal songs…) can only be exchanged if the fault is ours.\n\n## How to return\n\nMessage us on Zalo or call **{hotline}** with your order code and photos or video. We reply within 24 hours."
+    },
+    "dat-truoc": {
+      "title": "Pre-order policy",
+      "menuLabel": "Pre-orders & deposits",
+      "draft": true,
+      "body": "Some models are made in small batches. A pre-order reserves your place in that batch.\n\n## Deposit\n\nPre-orders need a deposit by bank transfer at the rate shown on the product page (usually **50%**). The balance is paid when your piece is ready to ship.\n\n## Schedule changes\n\nIf a batch runs more than **30 days** late, you may cancel and receive a **100% refund** of your deposit.\n\n## Cancelling\n\nYou can cancel within 7 days of paying the deposit for a full refund. After that, the deposit covers materials already prepared."
+    },
+    "bao-mat": {
+      "title": "Privacy policy",
+      "menuLabel": "Privacy",
+      "draft": true,
+      "body": "We only collect what we need to deliver your order and contact you: name, phone number, address and email (if given).\n\n## How we use it\n\nYour details are used only to process orders, deliver them and support you afterwards. We never sell or share them with third parties other than the carrier.\n\n## Contact\n\nTo see or delete your information, email **{email}**."
+    }
+  }
+}

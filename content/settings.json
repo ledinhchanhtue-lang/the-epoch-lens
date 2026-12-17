@@ -1,0 +1,17 @@
+{
+  "brandName": "The Epoch Lens",
+  "concept": "Tí Hon Kể Chuyện",
+  "shippingFee": 35000,
+  "freeShippingFrom": 1500000,
+  "contact": {
+    "email": "xinchao@example.com",
+    "hotline": "0900 000 000",
+    "zalo": "#",
+    "messenger": "#"
+  },
+  "social": {
+    "facebook": "#",
+    "tiktok": "#",
+    "instagram": "#"
+  }
+}

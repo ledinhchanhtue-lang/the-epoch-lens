@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { ChevronIcon, CloseIcon, PlayIcon } from "@/components/ui/icons";
 import type { Media } from "@/lib/content/schema";
 
 /** Ảnh/video sản phẩm + lightbox toàn màn hình: vuốt, phím mũi tên, bấm để phóng to, Esc để đóng. */
 export function Gallery({ media }: { media: Media[] }) {
+  const { t, fill } = useI18n();
   const [current, setCurrent] = useState(0);
   const [zoom, setZoom] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -33,7 +35,7 @@ export function Gallery({ media }: { media: Media[] }) {
       <button
         type="button"
         onClick={() => open(current)}
-        aria-label={`Xem toàn màn hình: ${m.alt}`}
+        aria-label={fill(t.gallery.fullscreen, { alt: m.alt })}
         className="arch group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden border border-gold/30 bg-surface"
       >
         <Image
@@ -60,7 +62,7 @@ export function Gallery({ media }: { media: Media[] }) {
               <button
                 type="button"
                 onClick={() => setCurrent(i)}
-                aria-label={`Xem ảnh ${i + 1}: ${x.alt}`}
+                aria-label={fill(t.gallery.viewImage, { n: i + 1, alt: x.alt })}
                 aria-current={i === current || undefined}
                 className="relative block aspect-square w-full overflow-hidden border border-line opacity-60 transition hover:opacity-100 aria-[current=true]:border-gold aria-[current=true]:opacity-100"
               >
@@ -73,7 +75,7 @@ export function Gallery({ media }: { media: Media[] }) {
 
       <dialog
         ref={dialogRef}
-        aria-label="Xem ảnh toàn màn hình"
+        aria-label={t.gallery.dialog}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
@@ -96,7 +98,7 @@ export function Gallery({ media }: { media: Media[] }) {
             <button
               type="button"
               onClick={() => setZoom((z) => !z)}
-              aria-label={zoom ? "Thu nhỏ" : "Phóng to"}
+              aria-label={zoom ? t.gallery.zoomOut : t.gallery.zoomIn}
               className={`relative h-[88vh] w-[94vw] overflow-hidden ${zoom ? "cursor-zoom-out" : "cursor-zoom-in"}`}
             >
               <Image
@@ -114,7 +116,7 @@ export function Gallery({ media }: { media: Media[] }) {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Đóng"
+            aria-label={t.gallery.close}
             className="absolute right-4 top-4 grid size-12 place-items-center border border-line bg-canvas/70 hover:border-gold hover:text-gold"
           >
             <CloseIcon />
@@ -124,7 +126,7 @@ export function Gallery({ media }: { media: Media[] }) {
               <button
                 type="button"
                 onClick={() => go(-1)}
-                aria-label="Ảnh trước"
+                aria-label={t.gallery.prev}
                 className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 rotate-180 place-items-center border border-line bg-canvas/70 hover:border-gold hover:text-gold"
               >
                 <ChevronIcon />
@@ -132,7 +134,7 @@ export function Gallery({ media }: { media: Media[] }) {
               <button
                 type="button"
                 onClick={() => go(1)}
-                aria-label="Ảnh tiếp theo"
+                aria-label={t.gallery.next}
                 className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center border border-line bg-canvas/70 hover:border-gold hover:text-gold"
               >
                 <ChevronIcon />

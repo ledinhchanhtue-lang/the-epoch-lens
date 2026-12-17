@@ -30,7 +30,17 @@ const selectOptionSchema = z.object({
   label: text,
   type: z.literal("select"),
   required: z.boolean(),
-  choices: z.array(z.object({ label: text, priceDelta: z.number().int() })).min(1),
+  choices: z
+    .array(
+      z.object({
+        /** Nhãn gốc tiếng Việt — cũng là giá trị lưu trong giỏ hàng & đơn hàng */
+        label: text,
+        priceDelta: z.number().int(),
+        /** Do hệ thống điền khi hiển thị bản dịch (không khai báo trong file) */
+        display: z.string().optional(),
+      }),
+    )
+    .min(1),
 });
 
 const textOptionSchema = z.object({
@@ -147,14 +157,13 @@ export const categorySchema = z
   })
   .strict();
 
-export const siteSchema = z
+/** Cài đặt shop — không phụ thuộc ngôn ngữ. File: content/settings.json */
+export const settingsSchema = z
   .object({
     brandName: text,
     concept: text,
-    heroHeadline: text,
     heroVideo: mediaPath.optional(),
     heroPoster: mediaPath.optional(),
-    tickerFallback: z.array(text).min(1),
     shippingFee: vnd,
     freeShippingFrom: vnd.optional(),
     contact: z.object({
@@ -162,11 +171,121 @@ export const siteSchema = z
       hotline: text,
       zalo: link,
       messenger: link,
-      responseHours: text,
     }),
     social: z.object({ facebook: link, tiktok: link, instagram: link }),
   })
   .strict();
+
+export const POLICY_SLUGS = ["van-chuyen", "doi-tra", "dat-truoc", "bao-mat"] as const;
+export type PolicySlug = (typeof POLICY_SLUGS)[number];
+
+const pageHead = z.object({ eyebrow: text, title: text, intro: z.string().trim().optional() }).strict();
+/** draft: true → trang hiện ghi chú "Nội dung tạm" */
+const policy = z.object({ title: text, menuLabel: text, body: text, draft: z.boolean().default(false) }).strict();
+
+/**
+ * Toàn bộ câu chữ hiển thị trên các trang — mỗi ngôn ngữ một file cùng cấu trúc:
+ * content/text/vi.json và content/text/en.json.
+ * Trong chính sách có thể dùng {phi_ship}, {mien_phi_tu}, {hotline}, {email} — tự thay bằng giá trị trong cài đặt.
+ */
+export const siteTextSchema = z
+  .object({
+    seoDescription: text,
+    home: z
+      .object({
+        heroHeadline: text,
+        heroCta: text,
+        pianoCaption: text,
+        pianoLink: text,
+        categoryHover: text,
+        storyEyebrow: text,
+        storyCta: text,
+        featuredEyebrow: text,
+        featuredTitle: text,
+        featuredAll: text,
+        reviewsEyebrow: text,
+        reviewsTitle: text,
+        quote: text,
+        quoteLink: text,
+      })
+      .strict(),
+    ticker: z.array(text).min(1),
+    menuTagline: text,
+    responseHours: text,
+    contactFab: z.object({ title: text, body: text }).strict(),
+    footer: z
+      .object({
+        thesis: text,
+        thesisAccent: text,
+        blurb: text,
+        newsletterTitle: text,
+        newsletterBlurb: text,
+      })
+      .strict(),
+    shop: pageHead,
+    stories: pageHead,
+    contact: pageHead,
+    cart: pageHead,
+    checkout: pageHead,
+    search: pageHead,
+    orderSuccess: z.object({ eyebrow: text, title: text }).strict(),
+    about: z
+      .object({
+        eyebrow: text,
+        title: text,
+        quote: text,
+        intro: text,
+        chapters: z
+          .array(z.object({ eyebrow: text, title: text, body: text, image: mediaPath, imageAlt: text }).strict())
+          .min(1),
+        ctaTitle: text,
+        ctaBody: text,
+        ctaShop: text,
+        ctaCustom: text,
+      })
+      .strict(),
+    policies: z
+      .object({ "van-chuyen": policy, "doi-tra": policy, "dat-truoc": policy, "bao-mat": policy })
+      .strict(),
+  })
+  .strict();
+
+// ───────────── Bản dịch tiếng Anh (content/en/…) — chỉ chứa phần chữ, còn giá, ảnh, trạng thái lấy từ bản gốc ─────────────
+
+export const productEnSchema = z
+  .object({
+    name: text,
+    hook: text.max(140),
+    tickerQuote: z.string().trim().max(90).optional(),
+    /** Mô tả ảnh, đúng thứ tự media của bản gốc */
+    mediaAlt: z.array(text).optional(),
+    specs: z
+      .object({
+        size: z.string().optional(),
+        scale: z.string().optional(),
+        material: z.string().optional(),
+        leadTime: z.string().optional(),
+        care: z.string().optional(),
+      })
+      .strict()
+      .optional(),
+    /** Theo id tuỳ chọn của bản gốc; choices đúng thứ tự lựa chọn gốc */
+    options: z
+      .array(
+        z
+          .object({ id: slug, label: text, help: z.string().optional(), choices: z.array(text).optional() })
+          .strict(),
+      )
+      .optional(),
+    journey: z.array(z.object({ title: text, caption: text }).strict()).optional(),
+    historical: z.object({ period: text, place: text }).strict().optional(),
+    tags: z.array(text).optional(),
+  })
+  .strict();
+
+export const storyEnSchema = z.object({ title: text, excerpt: text.max(240), coverAlt: text }).strict();
+
+export const categoryEnSchema = z.object({ slug: z.enum(CATEGORY_SLUGS), subtitle: text, intro: text, coverAlt: text }).strict();
 
 export type Media = z.output<typeof mediaSchema>;
 export type ProductOption = z.output<typeof productOptionSchema>;
@@ -174,7 +293,11 @@ export type Product = z.output<typeof productSchema> & { slug: string; body: str
 export type Story = z.output<typeof storySchema> & { slug: string; body: string; readingMinutes: number };
 export type Review = z.output<typeof reviewSchema>;
 export type Category = z.output<typeof categorySchema>;
-export type Site = z.output<typeof siteSchema>;
+export type Settings = z.output<typeof settingsSchema>;
+export type SiteText = z.output<typeof siteTextSchema>;
+export type ProductEn = z.output<typeof productEnSchema>;
+export type StoryEn = z.output<typeof storyEnSchema>;
+export type CategoryEn = z.output<typeof categoryEnSchema>;
 export type ProductStatus = Product["status"];
 /** Sản phẩm không kèm nội dung dài — gửi xuống trình duyệt cho thẻ sản phẩm, lọc, giỏ hàng */
 export type CardProduct = Omit<Product, "body">;

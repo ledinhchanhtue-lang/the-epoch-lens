@@ -1,15 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { CardProduct } from "@/lib/content/schema";
 
-const TABS = [
-  { id: "ready", label: "Sẵn hàng" },
-  { id: "preorder", label: "Đặt trước" },
-] as const;
+const TABS = [{ id: "ready" }, { id: "preorder" }] as const;
 
 export function FeaturedTabs({ products }: { products: CardProduct[] }) {
+  const { t } = useI18n();
   const [active, setActive] = useState<(typeof TABS)[number]["id"]>("ready");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const list = products.filter((p) => p.status === active).slice(0, 4);
@@ -23,23 +22,23 @@ export function FeaturedTabs({ products }: { products: CardProduct[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Lọc sản phẩm nổi bật" className="flex gap-6 border-b border-line">
-        {TABS.map((t, i) => (
+      <div role="tablist" aria-label={t.home.featuredTabs} className="flex gap-6 border-b border-line">
+        {TABS.map((tab, i) => (
           <button
-            key={t.id}
+            key={tab.id}
             ref={(el) => {
               refs.current[i] = el;
             }}
             role="tab"
-            id={`tab-${t.id}`}
-            aria-selected={active === t.id}
-            aria-controls={`panel-${t.id}`}
-            tabIndex={active === t.id ? 0 : -1}
-            onClick={() => setActive(t.id)}
+            id={`tab-${tab.id}`}
+            aria-selected={active === tab.id}
+            aria-controls={`panel-${tab.id}`}
+            tabIndex={active === tab.id ? 0 : -1}
+            onClick={() => setActive(tab.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className="-mb-px border-b-2 border-transparent pb-3 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:text-ivory aria-selected:border-gold aria-selected:text-gold"
           >
-            {t.label}
+            {t.status[tab.id]}
           </button>
         ))}
       </div>
@@ -51,7 +50,7 @@ export function FeaturedTabs({ products }: { products: CardProduct[] }) {
             ))}
           </div>
         ) : (
-          <p className="text-muted">Chưa có sản phẩm ở mục này.</p>
+          <p className="text-muted">{t.home.emptyTab}</p>
         )}
       </div>
     </div>

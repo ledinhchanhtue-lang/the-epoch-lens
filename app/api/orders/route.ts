@@ -1,22 +1,23 @@
 import { z } from "zod";
-import { getProduct, getSite } from "@/lib/content";
+import { getProduct, getSettings, getUi, type Product, type UiDict } from "@/lib/content";
 import { cleanPhone, PHONE_RE, PROVINCES } from "@/lib/format";
-import type { Product } from "@/lib/content";
+import { hasLocale } from "@/lib/i18n/config";
+import { fill } from "@/lib/i18n/ui";
 import { describeSelections, quote, validateSelections, type Selections } from "@/lib/pricing";
 import { clientIp, forwardToWebhook, rateLimited, zodFieldErrors } from "@/lib/server/api";
 
-const schema = z.object({
+const orderSchema = (t: UiDict) => z.object({
   idempotencyKey: z.string().min(8).max(64),
   customer: z.object({
-    name: z.string().trim().min(2, "Nhập họ tên người nhận").max(80),
+    name: z.string().trim().min(2, t.validation.name).max(80),
     phone: z
       .string()
       .transform(cleanPhone)
-      .refine((v) => PHONE_RE.test(v), "Số điện thoại chưa đúng"),
-    email: z.union([z.literal(""), z.email("Email chưa đúng định dạng")]).optional(),
-    province: z.enum(PROVINCES, "Chọn tỉnh/thành trong danh sách"),
-    ward: z.string().trim().min(2, "Nhập phường/xã").max(80),
-    address: z.string().trim().min(5, "Nhập số nhà, tên đường").max(200),
+      .refine((v) => PHONE_RE.test(v), t.validation.phone),
+    email: z.union([z.literal(""), z.email(t.validation.email)]).optional(),
+    province: z.enum(PROVINCES, t.validation.province),
+    ward: z.string().trim().min(2, t.validation.ward).max(80),
+    address: z.string().trim().min(5, t.validation.address).max(200),
     note: z.string().trim().max(500).optional(),
   }),
   items: z
@@ -27,7 +28,7 @@ const schema = z.object({
         options: z.record(z.string(), z.string().max(500)),
       }),
     )
-    .min(1, "Giỏ hàng trống")
+    .min(1, t.api.emptyCart)
     .max(30),
   paymentMethod: z.enum(["cod", "bank_transfer"]),
   website: z.string().max(0).optional(), // bẫy bot
@@ -44,13 +45,17 @@ function orderCode() {
 }
 
 export async function POST(req: Request) {
+  const raw = await req.json().catch(() => null);
+  // Ngôn ngữ chỉ để chọn câu báo lỗi; đơn hàng luôn tính giá & ghi nhận theo dữ liệu gốc tiếng Việt
+  const lang = hasLocale(raw?.lang) ? raw.lang : "vi";
+  const t = getUi(lang);
   if (rateLimited(`order:${clientIp(req)}`, 8)) {
-    return Response.json({ error: "Bạn gửi hơi nhanh. Đợi một phút rồi thử lại." }, { status: 429 });
+    return Response.json({ error: t.api.tooFast }, { status: 429 });
   }
-  const parsed = schema.safeParse(await req.json().catch(() => null));
+  const parsed = orderSchema(t).safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: "Kiểm tra lại các ô được đánh dấu.", fieldErrors: zodFieldErrors(parsed.error) },
+      { error: t.api.checkFields, fieldErrors: zodFieldErrors(parsed.error) },
       { status: 400 },
     );
   }
@@ -63,18 +68,19 @@ export async function POST(req: Request) {
   // Tính lại giá phía server từ dữ liệu sản phẩm — không tin giá trình duyệt gửi lên
   const items: { key: string; product: Product; qty: number; options: Selections }[] = [];
   for (const [i, it] of input.items.entries()) {
-    const product = getProduct(it.slug);
-    if (!product) return Response.json({ error: `Sản phẩm thứ ${i + 1} không còn bán.` }, { status: 400 });
+    const product = getProduct("vi", it.slug);
+    const shown = getProduct(lang, it.slug)?.name ?? product?.name;
+    if (!product) return Response.json({ error: fill(t.api.itemGone, { n: i + 1 }) }, { status: 400 });
     if (product.status === "soldout")
-      return Response.json({ error: `"${product.name}" vừa hết hàng. Bỏ khỏi giỏ rồi đặt lại.` }, { status: 409 });
-    const errs = Object.values(validateSelections(product, it.options)).filter(Boolean);
-    if (errs.length) return Response.json({ error: `"${product.name}": ${errs[0]}` }, { status: 400 });
+      return Response.json({ error: fill(t.api.soldOut, { name: shown ?? product.name }) }, { status: 409 });
+    const errs = Object.values(validateSelections(product, it.options, t.options)).filter(Boolean);
+    if (errs.length) return Response.json({ error: `"${shown}": ${errs[0]}` }, { status: 400 });
     items.push({ key: String(i), product, qty: it.qty, options: it.options });
   }
-  const site = getSite();
+  const site = getSettings();
   const q = quote(items, { fee: site.shippingFee, freeFrom: site.freeShippingFrom });
   if (q.hasPreorder && input.paymentMethod === "cod") {
-    return Response.json({ error: "Đơn có hàng đặt trước cần thanh toán bằng chuyển khoản." }, { status: 400 });
+    return Response.json({ error: t.api.preorderNeedsTransfer }, { status: 400 });
   }
 
   const code = orderCode();
@@ -98,12 +104,13 @@ export async function POST(req: Request) {
     total: q.total,
     depositDue: payNow,
     paymentMethod: input.paymentMethod,
+    language: lang,
   };
 
   const fwd = await forwardToWebhook(process.env.ORDER_WEBHOOK_URL, { kind: "order", ...payload });
   if (!fwd.ok) {
     return Response.json(
-      { error: "Chưa gửi được đơn tới shop. Giỏ hàng vẫn còn nguyên — thử lại sau ít phút hoặc nhắn Zalo." },
+      { error: t.api.orderFailed },
       { status: 502 },
     );
   }

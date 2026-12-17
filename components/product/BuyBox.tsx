@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { buttonClass } from "@/components/ui/Button";
 import { cart } from "@/lib/cart";
 import type { CardProduct } from "@/lib/content/schema";
-import { formatEta, formatVnd } from "@/lib/format";
 import { defaultSelections, unitPrice, validateSelections, type Selections } from "@/lib/pricing";
 
 export function BuyBox({ product, zaloHref }: { product: CardProduct; zaloHref: string }) {
   const router = useRouter();
+  const { t, fill, href, vnd, eta } = useI18n();
   const [sel, setSel] = useState<Selections>(() => defaultSelections(product));
   const [qty, setQty] = useState(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -27,13 +28,13 @@ export function BuyBox({ product, zaloHref }: { product: CardProduct; zaloHref: 
   };
 
   const add = (thenCheckout: boolean) => {
-    const errs = validateSelections(product, sel);
+    const errs = validateSelections(product, sel, t.options);
     if (Object.values(errs).some(Boolean)) {
       setErrors(errs);
       return;
     }
     cart.add(product.slug, sel, qty);
-    if (thenCheckout) router.push("/thanh-toan");
+    if (thenCheckout) router.push(href("/thanh-toan"));
     else setAdded(true);
   };
 
@@ -42,15 +43,18 @@ export function BuyBox({ product, zaloHref }: { product: CardProduct; zaloHref: 
       <div>
         <p className="font-serif text-4xl font-semibold text-ivory">
           {product.compareAtPrice && (
-            <s className="mr-3 text-2xl font-medium text-muted">{formatVnd(product.compareAtPrice)}</s>
+            <s className="mr-3 text-2xl font-medium text-muted">{vnd(product.compareAtPrice)}</s>
           )}
-          {formatVnd(price)}
+          {vnd(price)}
         </p>
         {pre && (
           <p className="mt-2 text-sm text-ivory/80">
-            Đặt trước · giao dự kiến <strong className="text-gold">{formatEta(pre.etaMonth)}</strong> · đặt cọc{" "}
-            {pre.depositPercent}% ({formatVnd(Math.round((price * pre.depositPercent) / 100 / 1000) * 1000)})
-            {pre.slotsLeft !== undefined && <> · còn {pre.slotsLeft} suất</>}
+            {t.buy.preorderEta} <strong className="text-gold">{eta(pre.etaMonth)}</strong> ·{" "}
+            {fill(t.buy.deposit, {
+              percent: pre.depositPercent,
+              amount: vnd(Math.round((price * pre.depositPercent) / 100 / 1000) * 1000),
+            })}
+            {pre.slotsLeft !== undefined && <> · {fill(t.buy.slotsLeft, { n: pre.slotsLeft })}</>}
           </p>
         )}
       </div>
@@ -77,8 +81,8 @@ export function BuyBox({ product, zaloHref }: { product: CardProduct; zaloHref: 
                       onChange={() => set(o.id, c.label)}
                       className="sr-only"
                     />
-                    {c.label}
-                    {c.priceDelta > 0 && <span className="ml-1.5 text-gold">+{formatVnd(c.priceDelta)}</span>}
+                    {c.display ?? c.label}
+                    {c.priceDelta > 0 && <span className="ml-1.5 text-gold">+{vnd(c.priceDelta)}</span>}
                   </label>
                 ))}
               </div>
@@ -88,7 +92,7 @@ export function BuyBox({ product, zaloHref }: { product: CardProduct; zaloHref: 
               <label htmlFor={`opt-${o.id}`} className="placard mb-2 block text-muted">
                 {o.label}
                 {o.required && <span className="text-gold"> *</span>}
-                {o.priceDelta ? <span className="ml-2 normal-case tracking-normal text-gold">+{formatVnd(o.priceDelta)}</span> : null}
+                {o.priceDelta ? <span className="ml-2 normal-case tracking-normal text-gold">+{vnd(o.priceDelta)}</span> : null}
               </label>
               {o.type === "textarea" ? (
                 <textarea
@@ -129,45 +133,45 @@ export function BuyBox({ product, zaloHref }: { product: CardProduct; zaloHref: 
       {soldOut ? (
         <div className="space-y-3">
           <button type="button" disabled className={buttonClass("solid", "w-full")}>
-            Đã bán hết
+            {t.buy.soldOut}
           </button>
-          <Link href="/lien-he" className="block text-center text-sm text-gold hover:text-gold-bright">
-            Báo cho tôi khi có đợt mới →
+          <Link href={href("/lien-he")} className="block text-center text-sm text-gold hover:text-gold-bright">
+            {t.buy.notifyMe}
           </Link>
         </div>
       ) : (
         <div className="space-y-3">
           <div className="flex gap-3">
             <div className="flex items-center border border-line">
-              <button type="button" aria-label="Giảm số lượng" onClick={() => setQty((q) => Math.max(1, q - 1))} className="size-11 text-lg hover:text-gold">
+              <button type="button" aria-label={t.buy.decrease} onClick={() => setQty((q) => Math.max(1, q - 1))} className="size-11 text-lg hover:text-gold">
                 −
               </button>
-              <span className="w-8 text-center" aria-live="polite" aria-label={`Số lượng ${qty}`}>
+              <span className="w-8 text-center" aria-live="polite" aria-label={fill(t.buy.quantity, { n: qty })}>
                 {qty}
               </span>
-              <button type="button" aria-label="Tăng số lượng" onClick={() => setQty((q) => Math.min(20, q + 1))} className="size-11 text-lg hover:text-gold">
+              <button type="button" aria-label={t.buy.increase} onClick={() => setQty((q) => Math.min(20, q + 1))} className="size-11 text-lg hover:text-gold">
                 +
               </button>
             </div>
             <button type="button" onClick={() => add(false)} className={buttonClass("solid", "flex-1")}>
-              Thêm vào giỏ
+              {t.buy.addToCart}
             </button>
           </div>
           <button type="button" onClick={() => add(true)} className={buttonClass("outline", "w-full")}>
-            {pre ? "Đặt trước ngay" : "Mua ngay"}
+            {pre ? t.buy.preorderNow : t.buy.buyNow}
           </button>
           <p aria-live="polite" className="min-h-6 text-sm">
             {added && (
               <span className="text-ok">
-                Đã thêm vào giỏ.{" "}
-                <Link href="/gio-hang" className="text-gold underline underline-offset-4">
-                  Xem giỏ hàng
+                {t.buy.added}{" "}
+                <Link href={href("/gio-hang")} className="text-gold underline underline-offset-4">
+                  {t.buy.viewCart}
                 </Link>
               </span>
             )}
           </p>
           <a href={zaloHref} className="block text-sm text-muted hover:text-gold">
-            Cần hỏi thêm? Nhắn qua Zalo →
+            {t.buy.askZalo}
           </a>
         </div>
       )}

@@ -26,26 +26,34 @@ export function unitPrice(p: Pick<Product, "price" | "options">, sel: Selections
   return total;
 }
 
-/** Trả về lỗi theo id tuỳ chọn; rỗng = hợp lệ */
-export function validateSelections(p: Pick<Product, "options">, sel: Selections) {
+/** Câu báo lỗi tuỳ chọn — lấy từ content/ui/*.json (options.*) */
+export type OptionMessages = { required: string; invalidChoice: string; tooLong: string; unknown: string };
+const fillMsg = (t: string, vars: Record<string, string | number>) =>
+  t.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+
+/** Trả về lỗi theo id tuỳ chọn; rỗng = hợp lệ. Giá trị lựa chọn luôn là nhãn gốc tiếng Việt. */
+export function validateSelections(p: Pick<Product, "options">, sel: Selections, msg: OptionMessages) {
   const errors: Record<string, string> = {};
   for (const o of p.options) {
     const v = sel[o.id]?.trim() ?? "";
-    if (o.required && !v) errors[o.id] = `Chọn hoặc điền "${o.label}"`;
+    if (o.required && !v) errors[o.id] = fillMsg(msg.required, { label: o.label });
     else if (v && o.type === "select" && !o.choices.some((c) => c.label === v))
-      errors[o.id] = `Lựa chọn "${v}" không còn hợp lệ`;
-    else if (v && o.type !== "select" && v.length > o.maxLength)
-      errors[o.id] = `Tối đa ${o.maxLength} ký tự`;
+      errors[o.id] = fillMsg(msg.invalidChoice, { value: v });
+    else if (v && o.type !== "select" && v.length > o.maxLength) errors[o.id] = fillMsg(msg.tooLong, { n: o.maxLength });
   }
-  for (const k of Object.keys(sel)) if (!p.options.some((o) => o.id === k)) errors[k] = "Tuỳ chọn không tồn tại";
+  for (const k of Object.keys(sel)) if (!p.options.some((o) => o.id === k)) errors[k] = msg.unknown;
   return errors;
 }
 
-/** Mô tả lựa chọn để hiển thị trong giỏ / gửi đơn */
+/** Mô tả lựa chọn để hiển thị trong giỏ / gửi đơn — dùng chữ đã dịch nếu có */
 export function describeSelections(p: Pick<Product, "options">, sel: Selections) {
   return p.options
     .filter((o) => sel[o.id]?.trim())
-    .map((o) => ({ label: o.label, value: sel[o.id].trim() }));
+    .map((o) => {
+      const v = sel[o.id].trim();
+      const shown = o.type === "select" ? (o.choices.find((c) => c.label === v)?.display ?? v) : v;
+      return { label: o.label, value: shown };
+    });
 }
 
 export type QuoteLine = {
