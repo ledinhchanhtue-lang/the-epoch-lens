@@ -59,37 +59,73 @@ export class ContentError extends Error {
   }
 }
 
+/**
+ * Nguồn đọc nội dung. Mặc định là ổ đĩa (build, dev); trang /admin dùng nguồn trong bộ nhớ
+ * (bản trên GitHub + thay đổi chưa lưu) để kiểm tra trước khi lưu — cùng một bộ quy tắc.
+ * Mọi đường dẫn tính từ gốc dự án: "content/…" cho nội dung, "/media/…" cho file trong public/.
+ */
+export type ContentSource = {
+  /** Nội dung file, hoặc undefined nếu không có */
+  read(file: string): string | undefined;
+  /** Tên các file (không gồm thư mục con) trong một thư mục content/… */
+  list(dir: string): string[];
+  /** File media /media/… có tồn tại trong public/ không */
+  hasPublic(src: string): boolean;
+};
+
 /** Đường dẫn chỉ trỏ vào content/ và public/ để bản build không kéo cả dự án vào server bundle */
 const inContent = (file: string) => path.join(process.cwd(), "content", file.replace(/^content\//, ""));
 const inPublic = (src: string) => path.join(process.cwd(), "public", src);
+
+export const diskSource: ContentSource = {
+  read: (file) => (fs.existsSync(inContent(file)) ? fs.readFileSync(inContent(file), "utf8") : undefined),
+  list: (dir) => (fs.existsSync(inContent(dir)) ? fs.readdirSync(inContent(dir)) : []),
+  hasPublic: (src) => fs.existsSync(inPublic(src)),
+};
+
+/** Nguồn trong bộ nhớ: files = { "content/…": nội dung }, media = tập đường dẫn "/media/…" */
+export function memorySource(files: Map<string, string>, media: Set<string>): ContentSource {
+  return {
+    read: (file) => files.get(file),
+    list: (dir) => {
+      const prefix = dir.endsWith("/") ? dir : `${dir}/`;
+      return [...files.keys()].filter((f) => f.startsWith(prefix) && !f.slice(prefix.length).includes("/")).map((f) => f.slice(prefix.length));
+    },
+    hasPublic: (src) => media.has(src),
+  };
+}
+
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function issues(file: string, error: z.ZodError): string[] {
   return error.issues.map((i) => `${file} → ${i.path.length ? i.path.join(".") : "(gốc)"}: ${i.message}`);
 }
 
-function readJson(file: string, problems: string[], optional = false): unknown {
-  if (optional && !fs.existsSync(inContent(file))) return undefined;
+function readJson(src: ContentSource, file: string, problems: string[], optional = false): unknown {
+  const raw = src.read(file);
+  if (raw === undefined) {
+    if (!optional) problems.push(`${file} → thiếu file`);
+    return undefined;
+  }
   try {
-    return JSON.parse(fs.readFileSync(inContent(file), "utf8"));
+    return JSON.parse(raw);
   } catch (e) {
     problems.push(`${file} → không đọc được JSON: ${(e as Error).message}`);
     return undefined;
   }
 }
 
-function parseJson<S extends z.ZodType>(file: string, schema: S, problems: string[], optional = false) {
-  const raw = readJson(file, problems, optional);
+function parseJson<S extends z.ZodType>(src: ContentSource, file: string, schema: S, problems: string[], optional = false) {
+  const raw = readJson(src, file, problems, optional);
   if (raw === undefined) return undefined;
   const parsed = schema.safeParse(raw);
   if (!parsed.success) problems.push(...issues(file, parsed.error));
   return parsed.success ? (parsed.data as z.output<S>) : undefined;
 }
 
-function readMdxDir<S extends z.ZodType>(dir: string, schema: S, problems: string[]) {
+function readMdxDir<S extends z.ZodType>(src: ContentSource, dir: string, schema: S, problems: string[]) {
   const out: { slug: string; data: z.output<S>; body: string }[] = [];
-  if (!fs.existsSync(inContent(dir))) return out;
-  for (const name of fs.readdirSync(inContent(dir)).sort()) {
+  for (const name of src.list(dir).sort()) {
     if (!name.endsWith(".mdx")) continue;
     const file = `${dir}/${name}`;
     const slug = name.replace(/\.mdx$/, "");
@@ -97,7 +133,14 @@ function readMdxDir<S extends z.ZodType>(dir: string, schema: S, problems: strin
       problems.push(`${file} → tên file phải là slug không dấu (vd: nguoi-tang-hinh.mdx)`);
       continue;
     }
-    const { data, content } = matter(fs.readFileSync(inContent(file), "utf8"));
+    let data: Record<string, unknown>, content: string;
+    try {
+      // không dùng cache của gray-matter: nguồn trong bộ nhớ có thể đổi giữa hai lần đọc
+      ({ data, content } = matter(src.read(file) ?? "", {}));
+    } catch (e) {
+      problems.push(`${file} → phần đầu (frontmatter) sai cú pháp: ${(e as Error).message}`);
+      continue;
+    }
     const parsed = schema.safeParse(data);
     if (!parsed.success) problems.push(...issues(file, parsed.error));
     else out.push({ slug, data: parsed.data, body: content.trim() });
@@ -164,41 +207,41 @@ function localizeCategory(c: Category, en: CategoryEn | undefined): Category {
 
 // ───────────────────────── Đọc toàn bộ ─────────────────────────
 
-export function loadContent(): Record<Lang, ContentBundle> {
+export function loadContent(src: ContentSource = diskSource): Record<Lang, ContentBundle> {
   const problems: string[] = [];
 
-  const settings = parseJson("content/settings.json", settingsSchema, problems);
+  const settings = parseJson(src, "content/settings.json", settingsSchema, problems);
   const text = {
-    vi: parseJson("content/text/vi.json", siteTextSchema, problems),
-    en: parseJson("content/text/en.json", siteTextSchema, problems),
+    vi: parseJson(src, "content/text/vi.json", siteTextSchema, problems),
+    en: parseJson(src, "content/text/en.json", siteTextSchema, problems),
   };
-  const uiVi = readJson("content/ui/vi.json", problems) as UiDict | undefined;
-  const uiEn = readJson("content/ui/en.json", problems) as UiDict | undefined;
+  const uiVi = readJson(src, "content/ui/vi.json", problems) as UiDict | undefined;
+  const uiEn = readJson(src, "content/ui/en.json", problems) as UiDict | undefined;
   if (uiVi) sameShape("content/ui/vi.json", uiVi, uiVi, "", problems);
   if (uiVi && uiEn) sameShape("content/ui/en.json", uiVi, uiEn, "", problems);
 
-  const catParsed = parseJson("content/categories.json", categorySchema.array(), problems);
+  const catParsed = parseJson(src, "content/categories.json", categorySchema.array(), problems);
   const categories = (catParsed ?? []).sort((a, b) => a.order - b.order);
   if (catParsed)
     for (const s of CATEGORY_SLUGS)
       if (categories.filter((c) => c.slug === s).length !== 1)
         problems.push(`content/categories.json → danh mục "${s}" phải xuất hiện đúng 1 lần`);
-  const catEn = parseJson("content/en/categories.json", categoryEnSchema.array(), problems, true) ?? [];
+  const catEn = parseJson(src, "content/en/categories.json", categoryEnSchema.array(), problems, true) ?? [];
 
-  const products: Product[] = readMdxDir("content/products", productSchema, problems).map((p) => ({
+  const products: Product[] = readMdxDir(src, "content/products", productSchema, problems).map((p) => ({
     ...p.data,
     slug: p.slug,
     body: p.body,
   }));
-  const stories: Story[] = readMdxDir("content/stories", storySchema, problems)
+  const stories: Story[] = readMdxDir(src, "content/stories", storySchema, problems)
     .map((s) => ({ ...s.data, slug: s.slug, body: s.body, readingMinutes: readingMinutes(s.body) }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-  const reviews = parseJson("content/reviews.json", reviewSchema.array(), problems) ?? [];
+  const reviews = parseJson(src, "content/reviews.json", reviewSchema.array(), problems) ?? [];
 
   // ── Bản dịch tiếng Anh: phải khớp bản gốc ──
-  const productsEn = new Map(readMdxDir("content/en/products", productEnSchema, problems).map((p) => [p.slug, p]));
-  const storiesEn = new Map(readMdxDir("content/en/stories", storyEnSchema, problems).map((s) => [s.slug, s]));
+  const productsEn = new Map(readMdxDir(src, "content/en/products", productEnSchema, problems).map((p) => [p.slug, p]));
+  const storiesEn = new Map(readMdxDir(src, "content/en/stories", storyEnSchema, problems).map((s) => [s.slug, s]));
   for (const [slug, en] of productsEn) {
     const f = `content/en/products/${slug}.mdx`;
     const p = products.find((x) => x.slug === slug);
@@ -238,8 +281,8 @@ export function loadContent(): Record<Lang, ContentBundle> {
     problems.push("content/stories → chỉ được 1 câu chuyện có storyOfMonth: true");
 
   // ── File media phải tồn tại trong /public ──
-  const need = (file: string, src: string | undefined) => {
-    if (src && !fs.existsSync(inPublic(src))) problems.push(`${file} → thiếu file media public${src}`);
+  const need = (file: string, media: string | undefined) => {
+    if (media && !src.hasPublic(media)) problems.push(`${file} → thiếu file media public${media}`);
   };
   for (const p of products) {
     const f = `content/products/${p.slug}.mdx`;
@@ -249,6 +292,7 @@ export function loadContent(): Record<Lang, ContentBundle> {
   for (const s of stories) need(`content/stories/${s.slug}.mdx`, s.cover);
   for (const c of categories) need("content/categories.json", c.cover);
   for (const r of reviews) r.media.forEach((m) => need("content/reviews.json", m.src));
+  for (const k of ["logo", "logoOnLight", "favicon", "shareImage"] as const) need("content/settings.json", settings?.[k]);
   need("content/settings.json", settings?.heroVideo);
   need("content/settings.json", settings?.heroPoster);
   for (const l of LOCALES) text[l]?.about.chapters.forEach((c) => need(`content/text/${l}.json`, c.image));

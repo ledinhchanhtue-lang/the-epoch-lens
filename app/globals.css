@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* light:… — chỉ áp dụng khi đang ở giao diện Ngày */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 /* ─────────────── Design tokens — "Nghìn lẻ một đêm": trời đêm tím, đèn lồng vàng ─────────────── */
 @theme {
   --color-*: initial;
@@ -253,6 +256,17 @@
       radial-gradient(ellipse 80% 40% at 50% 110%, #f6e7c4 0%, transparent 70%),
       linear-gradient(180deg, #f7f2fb 0%, #f3ecf9 60%, #efe6f6 100%);
     background-attachment: fixed;
+  }
+}
+
+/* Trang quản trị: nền phẳng, không hoạ tiết */
+@layer base {
+  html.admin {
+    background: var(--color-canvas);
+  }
+  html.admin body::before,
+  html.admin body::after {
+    display: none;
   }
 }
 

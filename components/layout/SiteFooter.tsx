@@ -23,7 +23,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
 
         <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.6fr] lg:gap-x-8">
           <div className="space-y-4">
-            <Logo brandName={s.brandName} concept={s.concept} />
+            <Logo brandName={s.brandName} concept={s.concept} logo={s.logo} logoOnLight={s.logoOnLight} logoShowName={s.logoShowName} />
             <p className="text-sm text-muted">{text.footer.blurb}</p>
           </div>
           <nav aria-label={t.footer.shop} className="text-sm">

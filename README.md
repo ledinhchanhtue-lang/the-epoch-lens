@@ -29,6 +29,8 @@ Mở http://localhost:3000
 
 ## Sửa nội dung
 
+> Chủ shop sửa nội dung qua trang **`/admin`** — xem [`docs/ADMIN.md`](docs/ADMIN.md). Phần dưới dành cho người sửa trực tiếp file.
+
 Mọi chữ trên web nằm trong `content/` (xem bảng trong [`HANDOFF.md`](HANDOFF.md)):
 
 - Thông tin shop, phí ship: `content/settings.json`

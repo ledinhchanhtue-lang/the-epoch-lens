@@ -162,6 +162,16 @@ export const settingsSchema = z
   .object({
     brandName: text,
     concept: text,
+    /** Ảnh logo thay cho biểu tượng ngôi sao vẽ sẵn (PNG/WebP nền trong suốt) */
+    logo: mediaPath.optional(),
+    /** Logo riêng cho giao diện Ngày, nếu logo chính không hợp nền sáng */
+    logoOnLight: mediaPath.optional(),
+    /** Hiện tên thương hiệu + concept bên cạnh logo (tắt nếu ảnh logo đã có chữ) */
+    logoShowName: z.boolean().default(true),
+    /** Biểu tượng trên tab trình duyệt (ảnh vuông, PNG 512×512) */
+    favicon: mediaPath.optional(),
+    /** Ảnh hiện khi chia sẻ link lên Facebook/Zalo (1200×630) */
+    shareImage: mediaPath.optional(),
     heroVideo: mediaPath.optional(),
     heroPoster: mediaPath.optional(),
     shippingFee: vnd,

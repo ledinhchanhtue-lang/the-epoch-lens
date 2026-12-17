@@ -26,6 +26,13 @@ const sans = Be_Vietnam_Pro({
   display: "swap",
 });
 
+/** Địa chỉ web gốc (cho ảnh chia sẻ). Trên Vercel tự lấy tên miền chính. */
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+/** Biểu tượng tab mặc định khi chủ shop chưa tải favicon riêng */
+const DEFAULT_FAVICON = "/media/brand/favicon.svg";
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -38,6 +45,15 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: `${s.brandName} · ${s.concept}`, template: `%s · ${s.brandName}` },
     description: getText(lang).seoDescription,
     alternates: { languages: { vi: "/", en: "/en" } },
+    metadataBase: new URL(SITE_URL),
+    // iPhone không nhận SVG → chỉ khai báo apple icon khi chủ shop đã tải ảnh PNG riêng
+    icons: { icon: s.favicon ?? DEFAULT_FAVICON, ...(s.favicon ? { apple: s.favicon } : {}) },
+    openGraph: {
+      siteName: s.brandName,
+      type: "website",
+      locale: lang === "vi" ? "vi_VN" : "en_US",
+      ...(s.shareImage ? { images: [{ url: s.shareImage, width: 1200, height: 630 }] } : {}),
+    },
   };
 }
 
@@ -67,6 +83,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             brandName={s.brandName}
             concept={s.concept}
             tagline={getText(lang).menuTagline}
+            logo={{ logo: s.logo, logoOnLight: s.logoOnLight, logoShowName: s.logoShowName }}
           />
           <Ticker lang={lang} />
           <main id="noi-dung">{children}</main>

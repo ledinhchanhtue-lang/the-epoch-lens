@@ -18,6 +18,8 @@
 - **Hai giao diện:** Đêm (tím tối, mặc định) và Ngày (nền ngọc trai oải hương, chữ tím than, vàng đồng). Nút mặt trăng/mặt trời trên header; lựa chọn lưu ở localStorage `tel-theme`, không nháy màu khi tải trang. Hero trời đêm, ảnh danh mục và lightbox luôn giữ tông tối (`data-theme="dark"`).
 - **Song ngữ Việt / Anh:** tiếng Việt ở đường dẫn gọn (`/cua-hang`), tiếng Anh ở `/en/...` (cùng slug). Nút VI | EN trên header. Review giữ nguyên tiếng Việt (có ghi chú trên bản Anh).
 - **Mọi chữ trên web nằm trong `content/`** (không còn chữ cứng trong code) — để trang /admin sửa được hết.
+- **Họa tiết kể chuyện:** bầu trời sao + mây cuộn phủ nền (2 lớp, lớp lấp lánh có tắt khi giảm chuyển động), đèn lồng treo đung đưa, banner vòm cửa có lưới hoa văn ở đầu mỗi trang (`components/decor/PageHead.tsx`), dải phân cách đèn thần, đường chân trời cung điện + đèn trời bay + thảm bay phía trên chân trang (`components/decor/PalaceSkyline.tsx`).
+- **Trang quản trị `/admin`** (tiếng Việt, đăng nhập bằng mật khẩu): sửa mọi nội dung trong `content/` bằng form tự sinh từ schema, cả bản tiếng Anh (hiện câu tiếng Việt dưới mỗi ô), tải ảnh, thêm/xoá sản phẩm & câu chuyện, **logo / logo giao diện Ngày / favicon / ảnh chia sẻ link**. Bấm Lưu = kiểm tra toàn bộ nội dung → commit qua GitHub API → Vercel tự deploy. Chi tiết: [`docs/ADMIN.md`](docs/ADMIN.md).
 
 ## Đã có
 | Trang / phần | Đường dẫn | Ghi chú |
@@ -44,7 +46,7 @@
 ## Cấu trúc nội dung (`content/`)
 | File | Nội dung |
 |---|---|
-| `settings.json` | Tên shop, hotline, email, Zalo/Messenger, mạng xã hội, phí ship, mức miễn phí ship |
+| `settings.json` | Tên shop, logo, favicon, ảnh chia sẻ link, hotline, email, Zalo/Messenger, mạng xã hội, phí ship, mức miễn phí ship |
 | `text/vi.json`, `text/en.json` | Câu chữ từng trang: trang chủ, ticker, chân trang, tiêu đề các trang, Về chúng tôi, 4 trang chính sách (Markdown, có `{phi_ship}` `{mien_phi_tu}` `{hotline}` `{email}`) |
 | `ui/vi.json`, `ui/en.json` | Nhãn giao diện: menu, nút, thông báo lỗi, biểu mẫu (giữ nguyên `{biến}`; bản en phải đủ khoá như bản vi) |
 | `categories.json` + `en/categories.json` | 3 dòng sản phẩm + bản dịch |
@@ -62,7 +64,7 @@
 ## Còn lại
 1. **Chủ dự án:** ảnh/video thật, nội dung sản phẩm thật (thay file trong `content/`), duyệt 4 trang chính sách, các việc `C-xx` trong Backlog.
 2. **Chủ dự án:** tạo Google Sheet + Apps Script nhận đơn (B-305) → điền `ORDER_WEBHOOK_URL`; điền thông tin ngân hàng vào `.env.local` / Vercel.
-3. **Đang làm (phiên song song, nhánh riêng):** trang `/admin` tiếng Việt để chủ shop tự sửa mọi nội dung → bấm Lưu = commit lên GitHub → Vercel tự cập nhật. Khi xong cần chủ dự án đồng ý gộp vào `main`, rồi tự đặt trên Vercel: `ADMIN_PASSWORD`, `GITHUB_TOKEN` (fine-grained, chỉ repo này, Contents read/write) — agent không nhập mật khẩu/token.
+3. **Chủ dự án:** bật trang `/admin` — tạo GitHub fine-grained token (chỉ repo này, Contents read/write) rồi tự đặt trên Vercel `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `GITHUB_TOKEN` → Redeploy. Hướng dẫn từng bước: [`docs/ADMIN.md`](docs/ADMIN.md). Agent không nhập mật khẩu/token.
 4. Agent: soát giao diện Ngày trên điện thoại; kiểm tra định dạng URL VietQR bằng app ngân hàng thật; danh sách 34 tỉnh/thành (`lib/format.ts`) cần đối chiếu lại.
 5. Agent: SEO (sitemap, robots, OG image, JSON-LD), GA4 + Meta Pixel, test tự động; chatbot (Phase 2).
 
@@ -78,4 +80,6 @@
 - n8n chỉ chạy local trên lap1 → không dùng làm endpoint nhận đơn công khai.
 - Không tạo file trên Google Drive (connector gắn sai tài khoản).
 - Số tài khoản ngân hàng: chủ dự án tự điền vào `.env.local`, agent không nhập.
+- Admin: `app/admin/` có root layout riêng (không qua `[lang]`, proxy bỏ qua `/admin`). Server Action nào cũng tự gọi `requireAdmin()`. Ghi file chỉ trong danh sách cho phép (`lib/admin/repo.ts`). Không có `GITHUB_TOKEN` mà chạy trên máy → ghi thẳng vào thư mục dự án; trên Vercel → chỉ xem. Khi test admin trên máy phải hoàn tác `content/` và `public/media/uploads/` trước khi commit.
+- Thêm trường nội dung mới: khai báo trong `lib/content/schema.ts` (+ nhãn ở `components/admin/labels.ts`; trường là đường dẫn ảnh thì thêm vào `MEDIA_KEYS` và vào kiểm tra `need()` trong `lib/content/load.ts`).
 - Git: remote `origin` = repo GitHub riêng tư ở trên; tác giả commit cục bộ `ledinhchanhtue`. `.env*` và `.vercel` đã nằm trong `.gitignore`.

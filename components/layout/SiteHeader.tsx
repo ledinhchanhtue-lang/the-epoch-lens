@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Logo } from "@/components/brand/Logo";
+import { Logo, type LogoSettings } from "@/components/brand/Logo";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { CartIcon, CloseIcon, Crescent, MenuIcon, SearchIcon, SunIcon } from "@/components/ui/icons";
 import { useCartCount } from "@/lib/cart";
@@ -68,12 +68,14 @@ export function SiteHeader({
   brandName,
   concept,
   tagline,
+  logo,
 }: {
   hotline: string;
   email: string;
   brandName: string;
   concept: string;
   tagline: string;
+  logo: LogoSettings;
 }) {
   const { t, fill, href } = useI18n();
   // Đường dẫn không kèm tiền tố ngôn ngữ — giống nhau ở server (/vi/…) và trình duyệt (/…)
@@ -104,7 +106,7 @@ export function SiteHeader({
     >
       <div className="page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Link href={href("/")} aria-label={t.a11y.homeLink} className="shrink-0">
-          <Logo brandName={brandName} concept={concept} />
+          <Logo brandName={brandName} concept={concept} {...logo} />
         </Link>
 
         <nav aria-label={t.a11y.mainNav} className="hidden lg:block">
@@ -156,7 +158,7 @@ export function SiteHeader({
       >
         <div className="page flex h-full flex-col py-4">
           <div className="flex h-12 items-center justify-between">
-            <Logo size={34} brandName={brandName} concept={concept} />
+            <Logo size={34} brandName={brandName} concept={concept} {...logo} />
             <button type="button" aria-label={t.a11y.closeMenu} onClick={closeMenu} className={iconBtn}>
               <CloseIcon />
             </button>
