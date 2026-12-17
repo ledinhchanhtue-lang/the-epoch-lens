@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="g" cx="0.07999999999999999" cy="0.07999999999999999" r="0.95">
+      <stop offset="0" stop-color="#9b6cf2" stop-opacity="0.5"/>
+      <stop offset="0.42" stop-color="#2a1a4a"/>
+      <stop offset="1" stop-color="#0f071e"/>
+    </radialGradient>
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <rect width="1600" height="900" filter="url(#n)" opacity="0.07"/>
+  <polygon points="800.0,334.6 810.7,353.8 831.8,347.8 825.8,368.9 845.0,379.6 825.8,390.3 831.8,411.4 810.7,405.4 800.0,424.6 789.3,405.4 768.2,411.4 774.2,390.3 755.0,379.6 774.2,368.9 768.2,347.8 789.3,353.8" fill="none" stroke="#e0b75e" stroke-width="1.5" stroke-opacity="0.8"/>
+  <text x="800" y="462.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="9.6" fill="#e0b75e">ẢNH MẪU</text>
+  <text x="800" y="514" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="4" fill="#ab9fc9">NHA GA</text>
+</svg>

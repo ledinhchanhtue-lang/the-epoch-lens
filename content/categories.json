@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "miniature-fidget",
+    "name": "Miniature Fidget",
+    "subtitle": "Nơi cảm xúc thăng hoa trong từng chạm.",
+    "intro": "Những món đồ tí hon để cầm, để chạm, để bấm — và để kể. Mỗi món giữ một khoảnh khắc nhỏ giúp bạn thở chậm lại giữa ngày dài.",
+    "cover": "/media/placeholder/cat-miniature-fidget.svg",
+    "coverAlt": "Ngôi nhà gỗ tí hon bay lên cùng chùm bóng bay giữa trời mây",
+    "order": 1
+  },
+  {
+    "slug": "military-models",
+    "name": "Military Models",
+    "subtitle": "Dựng lại lịch sử, sống trọn đam mê.",
+    "intro": "Mô hình quân sự dựng tay theo tư liệu: từng vệt bùn, từng vết xước đều có lý do. Dành cho người sưu tầm muốn sở hữu một mảnh lịch sử đã hoàn thiện.",
+    "cover": "/media/placeholder/cat-military-models.svg",
+    "coverAlt": "Xe tăng Thế chiến II tỷ lệ 1:35 phủ bùn khô dưới ánh đèn trầm",
+    "order": 2
+  },
+  {
+    "slug": "diorama-art",
+    "name": "Diorama Art",
+    "subtitle": "Khoảnh khắc vĩ đại, vĩnh cửu trong không gian.",
+    "intro": "Cả một khung cảnh được thu nhỏ trong hộp kính: ánh sáng, thời tiết, con người. Mỗi diorama là một trang sử dừng lại đúng giây phút đáng nhớ nhất.",
+    "cover": "/media/placeholder/cat-diorama-art.svg",
+    "coverAlt": "Diorama nhà ga cũ sau cơn mưa với đèn vàng hắt xuống sân ga",
+    "order": 3
+  }
+]

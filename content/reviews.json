@@ -1,0 +1,95 @@
+[
+  {
+    "productSlug": "nguoi-tang-hinh",
+    "name": "Minh Anh",
+    "rating": 5,
+    "text": "Mua tặng mẹ, mẹ nghe xong hỏi ai đàn vậy. Khắc tên rất sắc nét, đóng hộp đẹp.",
+    "media": [
+      { "type": "image", "src": "/media/placeholder/review-nguoi-tang-hinh-minh-anh.svg", "alt": "Cây piano tí hon khắc chữ Mẹ đặt trên kệ gỗ" }
+    ],
+    "date": "2026-12-05",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "nguoi-tang-hinh",
+    "name": "Hoàng Long",
+    "rating": 4,
+    "text": "Phím nhảy đúng nhịp, nhìn rất thích. Mong có thêm lựa chọn nhiều bài hơn trong một cây đàn.",
+    "date": "2026-11-28",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "ngoi-nha-bong-bay",
+    "name": "Thu Trang",
+    "rating": 5,
+    "text": "Để trên bàn làm việc, đồng nghiệp ai đi qua cũng dừng lại ngắm. Đèn cửa sổ bật lên dễ thương lắm.",
+    "media": [
+      { "type": "image", "src": "/media/placeholder/review-ngoi-nha-bong-bay-thu-trang.svg", "alt": "Ngôi nhà bóng bay đặt cạnh màn hình máy tính" }
+    ],
+    "date": "2026-12-02",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "ngoi-nha-bong-bay",
+    "name": "Quốc Bảo",
+    "rating": 5,
+    "text": "Quà sinh nhật cho bạn gái, bạn ấy rất thích. Giao nhanh.",
+    "date": "2026-11-15",
+    "verified": false,
+    "sample": true
+  },
+  {
+    "productSlug": "banh-xich-mua-dong",
+    "name": "Anh Tuấn",
+    "rating": 5,
+    "text": "Chơi mô hình 15 năm, weathering kiểu này rất có nghề. Bùn có tầng, không bị đều màu.",
+    "media": [
+      { "type": "image", "src": "/media/placeholder/review-banh-xich-anh-tuan.svg", "alt": "Xe tăng mô hình đặt trong tủ kính cùng bộ sưu tập" }
+    ],
+    "date": "2026-11-30",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "banh-xich-mua-dong",
+    "name": "Đức Huy",
+    "rating": 4,
+    "text": "Đẹp, đúng ảnh. Đế gỗ hơi nhỏ so với mình nghĩ nhưng vẫn ổn.",
+    "date": "2026-11-10",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "ga-tau-sau-con-mua",
+    "name": "Lan Phương",
+    "rating": 5,
+    "text": "Tối bật đèn lên nhìn như một khung phim. Nước mưa làm thật quá.",
+    "media": [
+      { "type": "image", "src": "/media/placeholder/review-ga-tau-lan-phuong.svg", "alt": "Diorama nhà ga bật đèn trong phòng tối" }
+    ],
+    "date": "2026-12-08",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "ga-tau-sau-con-mua",
+    "name": "Văn Khoa",
+    "rating": 5,
+    "text": "Đóng thùng gỗ rất kỹ, nhận hàng không trầy một chút nào.",
+    "date": "2026-11-20",
+    "verified": true,
+    "sample": true
+  },
+  {
+    "productSlug": "nguoi-linh-cuoi-cung",
+    "name": "Gia Bảo",
+    "rating": 5,
+    "text": "Ánh mắt sơn quá đỉnh. Tiếc là hết hàng, mong có đợt mới.",
+    "date": "2026-10-25",
+    "verified": true,
+    "sample": true
+  }
+]

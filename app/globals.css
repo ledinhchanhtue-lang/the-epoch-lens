@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ─────────────── Design tokens — "Nghìn lẻ một đêm": trời đêm tím, đèn lồng vàng ─────────────── */
+@theme {
+  --color-*: initial;
+  --color-canvas: #170d2b; /* nền chính — đêm tím thẫm */
+  --color-surface: #21143b; /* thẻ, khối */
+  --color-raised: #2c1b4d; /* khối nổi, hover */
+  --color-line: #3d2a66; /* đường kẻ tím */
+  --color-ivory: #f4ecdc; /* chữ chính — giấy da dưới trăng */
+  --color-muted: #ab9fc9; /* chữ phụ — oải hương xám */
+  --color-gold: #e0b75e; /* nhấn — vàng đèn lồng */
+  --color-gold-bright: #f3d58e; /* nhấn khi hover */
+  --color-gold-soft: #e0b75e33;
+  --color-violet: #9b6cf2; /* thạch anh tím — ánh sáng phụ */
+  --color-violet-soft: #9b6cf233;
+  --color-danger: #f0907e;
+  --color-ok: #9fd8b0;
+  --color-black: #0b0614;
+  --color-white: #ffffff;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-rise: rise 0.7s var(--ease-calm) both;
+  --animate-key-glow: key-glow 2.8s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  --animate-twinkle: twinkle 3.6s ease-in-out infinite;
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes key-glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #2d1a55 0%, transparent 60%),
+      linear-gradient(180deg, #170d2b 0%, #140a26 60%, #0f071e 100%);
+    background-attachment: fixed;
+    background-color: var(--color-canvas);
+    color: var(--color-ivory);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+  }
+  /* Bầu trời sao phủ cả trang */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 25px 35px, rgb(255 246 220 / 0.75), transparent 60%),
+      radial-gradient(1px 1px at 120px 180px, rgb(255 246 220 / 0.5), transparent 60%),
+      radial-gradient(1.6px 1.6px at 260px 90px, rgb(243 213 142 / 0.8), transparent 60%),
+      radial-gradient(1px 1px at 330px 290px, rgb(255 246 220 / 0.45), transparent 60%),
+      radial-gradient(1.2px 1.2px at 170px 340px, rgb(196 170 255 / 0.7), transparent 60%),
+      radial-gradient(1px 1px at 60px 250px, rgb(255 246 220 / 0.4), transparent 60%),
+      radial-gradient(1px 1px at 300px 20px, rgb(196 170 255 / 0.5), transparent 60%);
+    background-size: 380px 380px;
+    opacity: 0.6;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-canvas);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Chữ hiển thị in hoa kiểu sách truyện cổ: chừa chỗ cho dấu tiếng Việt chồng tầng (Ể, Ặ, Ỗ) */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.16;
+}
+
+/* Đỉnh vòm cửa cung điện — họa tiết chủ đạo */
+@utility arch {
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+}
+@utility arch-wide {
+  border-radius: 50% 50% 0 0 / clamp(3rem, 9vw, 9rem) clamp(3rem, 9vw, 9rem) 0 0;
+}
+
+/* Hoa văn sao 8 cánh lặp lại */
+@utility pattern-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23e0b75e' stroke-opacity='.14'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* Nhãn kiểu bảng chú thích bảo tàng */
+@utility placard {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+}
+
+@utility serif-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@utility fade-edges {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+/* Văn bản dài kiểu tạp chí — Storyteller's Note, bài câu chuyện */
+@utility prose-story {
+  max-width: 65ch;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--color-ivory) 88%, transparent);
+  & > * + * {
+    margin-top: 1.25em;
+  }
+  & h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--color-ivory);
+    margin-top: 2em;
+  }
+  & blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.35;
+    color: var(--color-gold);
+    border-left: 1px solid var(--color-gold);
+    padding-left: 1.25rem;
+    margin-block: 1.75em;
+  }
+  & strong {
+    color: var(--color-ivory);
+    font-weight: 600;
+  }
+  & > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 3.6em;
+    line-height: 0.85;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--color-gold);
+  }
+}
