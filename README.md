@@ -1,6 +1,8 @@
 # The Epoch Lens · Tí Hon Kể Chuyện
 
-Website bán mô hình tí hon, diorama và đồ fidget — phong cách "Nghìn lẻ một đêm", màu chủ đạo violet.
+Website bán mô hình tí hon, diorama và đồ fidget — phong cách "Nghìn lẻ một đêm", màu chủ đạo violet. Hai giao diện Đêm / Ngày, song ngữ Việt / Anh.
+
+Bản chạy: https://the-epoch-lens.vercel.app — mỗi lần push lên `main`, Vercel tự deploy.
 
 ## Chạy thử trên máy
 
@@ -27,9 +29,13 @@ Mở http://localhost:3000
 
 ## Sửa nội dung
 
-- Sản phẩm: `content/products/<slug>.mdx` — phần đầu (frontmatter) là thông tin, phần thân là *Lời tự sự của Người Kể Chuyện*.
-- Câu chuyện: `content/stories/<slug>.mdx`
-- Review: `content/reviews.json` · Danh mục: `content/categories.json` · Thông tin shop: `content/site.json`
+Mọi chữ trên web nằm trong `content/` (xem bảng trong [`HANDOFF.md`](HANDOFF.md)):
+
+- Thông tin shop, phí ship: `content/settings.json`
+- Câu chữ từng trang + chính sách: `content/text/vi.json`, `content/text/en.json`
+- Nhãn nút, thông báo: `content/ui/vi.json`, `content/ui/en.json`
+- Sản phẩm: `content/products/<slug>.mdx` (bản Anh: `content/en/products/<slug>.mdx`) — phần đầu là thông tin, phần thân là *Lời tự sự của Người Kể Chuyện*.
+- Câu chuyện: `content/stories/<slug>.mdx` (+ `content/en/stories/`) · Danh mục: `content/categories.json` (+ `content/en/categories.json`) · Review: `content/reviews.json`
 - Ảnh/video đặt trong `public/media/…`, rồi trỏ đường dẫn `/media/…` trong nội dung.
 
 Sau khi sửa, chạy `npm run validate:content`: nếu có lỗi, lệnh in ra file và trường bị sai.

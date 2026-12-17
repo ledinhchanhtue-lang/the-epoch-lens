@@ -81,7 +81,6 @@
     background-attachment: fixed;
     background-color: var(--color-canvas);
     color: var(--color-ivory);
-    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: 6rem;
   }
@@ -130,6 +129,61 @@
   }
 }
 
+
+/* ───────────────────────── Hai giao diện: Đêm (mặc định) & Ngày ─────────────────────────
+   Nút trên header đặt <html data-theme="dark|light">. Mọi màu dùng biến --color-*, nên chỉ cần
+   đổi biến. Phần tử có data-theme="dark" bên trong trang sáng (hero trời đêm, chữ trên ảnh)
+   khai báo lại bộ màu đêm → luôn giữ tông tối. */
+@layer base {
+  [data-theme="dark"] {
+    --color-canvas: #170d2b;
+    --color-surface: #21143b;
+    --color-raised: #2c1b4d;
+    --color-line: #3d2a66;
+    --color-ivory: #f4ecdc;
+    --color-muted: #ab9fc9;
+    --color-gold: #e0b75e;
+    --color-gold-bright: #f3d58e;
+    --color-gold-soft: #e0b75e33;
+    --color-violet: #9b6cf2;
+    --color-violet-soft: #9b6cf233;
+    --color-danger: #f0907e;
+    --color-ok: #9fd8b0;
+    --pattern-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23e0b75e' stroke-opacity='.14'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+  /* "Cung điện ban ngày": nền ngọc trai ánh oải hương, chữ tím than, vàng đồng cổ (đủ tương phản AA) */
+  [data-theme="light"] {
+    --color-canvas: #f7f2fb;
+    --color-surface: #efe6f8;
+    --color-raised: #e5d8f3;
+    --color-line: #d3c2ea;
+    --color-ivory: #241338;
+    --color-muted: #5e4f7a;
+    --color-gold: #8a5d08;
+    --color-gold-bright: #6c4604;
+    --color-gold-soft: #8a5d0824;
+    --color-violet: #6b3fd4;
+    --color-violet-soft: #6b3fd41f;
+    --color-danger: #b3261e;
+    --color-ok: #1f7a45;
+    --pattern-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%236b3fd4' stroke-opacity='.13'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+    color-scheme: light;
+  }
+  html[data-theme="light"] {
+    background:
+      radial-gradient(ellipse 120% 55% at 50% -10%, #e4d4fb 0%, transparent 62%),
+      radial-gradient(ellipse 80% 40% at 50% 110%, #f6e7c4 0%, transparent 70%),
+      linear-gradient(180deg, #f7f2fb 0%, #f3ecf9 60%, #efe6f6 100%);
+    background-attachment: fixed;
+  }
+  /* Ban ngày: sao thành bụi vàng rất mờ */
+  html[data-theme="light"] body::before {
+    opacity: 0.22;
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
 /* ───────────────────────── Utilities ───────────────────────── */
 @utility page {
   width: 100%;
@@ -157,7 +211,7 @@
 
 /* Hoa văn sao 8 cánh lặp lại */
 @utility pattern-stars {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23e0b75e' stroke-opacity='.14'%3E%3Crect x='19' y='19' width='18' height='18'/%3E%3Crect x='19' y='19' width='18' height='18' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--pattern-stars);
   background-size: 56px 56px;
 }
 

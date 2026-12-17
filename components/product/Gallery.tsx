@@ -76,6 +76,7 @@ export function Gallery({ media }: { media: Media[] }) {
       <dialog
         ref={dialogRef}
         aria-label={t.gallery.dialog}
+        data-theme="dark"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
